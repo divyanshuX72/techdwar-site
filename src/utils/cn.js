@@ -1,9 +1,17 @@
 import { clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
 
-/**
- * Merge Tailwind CSS classes with clsx support.
- * Resolves conflicts (e.g., `p-4` vs `p-6`) and supports
- * conditional class expressions.
- */
-export const cn = (...inputs) => twMerge(clsx(inputs))
+const customTwMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'text-color': [
+        'text-heading', 'text-body', 'text-primary', 'text-accent', 
+        'text-success', 'text-warning', 'text-error', 'text-muted',
+        'text-bg-primary', 'text-bg-secondary',
+        { text: [(value) => value.startsWith('[var(')] }
+      ],
+    },
+  },
+})
+
+export const cn = (...inputs) => customTwMerge(clsx(inputs))

@@ -20,7 +20,7 @@ import { fadeUp, staggerContainer } from '@/animations/presets'
 const variantStyles = {
   default: 'bg-bg-secondary',
   accent: 'bg-accent',
-  dark: 'bg-[var(--primary)]',
+  dark: 'bg-primary dark:bg-surface-secondary',
 }
 
 const textColors = {
