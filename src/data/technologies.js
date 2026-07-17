@@ -29,10 +29,12 @@ export const technologies = [
   { name: 'Python', category: 'Backend', icon: 'python', description: 'Used for automation, data processing, and machine learning workloads.' },
   { name: 'Java', category: 'Backend', icon: 'java', description: 'Enterprise-grade backend for high-throughput, mission-critical systems.' },
   { name: 'GraphQL', category: 'Backend', icon: 'graphql', description: 'Query language for flexible, efficient data fetching in complex applications.' },
+  { name: 'Laravel', category: 'Backend', icon: 'laravel', description: 'PHP framework for structured, maintainable backend systems and APIs.' },
 
   // ─── Database ──────────────────────────────────────────────
   { name: 'PostgreSQL', category: 'Database', icon: 'postgresql', description: 'Our default relational database for transactional workloads.' },
   { name: 'MongoDB', category: 'Database', icon: 'mongodb', description: 'Document database for flexible schemas and rapid prototyping.' },
+  { name: 'MySQL', category: 'Database', icon: 'mysql', description: 'Proven relational database for web applications and content management systems.' },
   { name: 'Redis', category: 'Database', icon: 'redis', description: 'In-memory data store for caching, sessions, and real-time features.' },
 
   // ─── Cloud ─────────────────────────────────────────────────

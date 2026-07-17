@@ -345,6 +345,94 @@ ol {
   list-style: none;
 }
 
+/* ─── Hero Utilities ───────────────────────────────────────── */
+
+/* Engineering grid — very low opacity SVG pattern */
+.hero-grid {
+  background-image:
+    linear-gradient(var(--border-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.04;
+}
+
+[data-theme="dark"] .hero-grid {
+  opacity: 0.06;
+}
+
+/* Radial lighting — subtle warm glow from top center */
+.hero-gradient {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    color-mix(in srgb, var(--accent) 6%, transparent),
+    transparent
+  );
+}
+
+[data-theme="dark"] .hero-gradient {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent
+  );
+}
+
+/* Noise texture overlay */
+.hero-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Glass surface — used sparingly on accent card */
+.glass-surface {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Scroll indicator pulse */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.4; transform: translateY(6px); }
+}
+
+.scroll-indicator-pulse {
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator-pulse {
+    animation: none;
+  }
+}
+
+/* Floating card idle animation */
+@keyframes floatIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-idle {
+  animation: floatIdle 6s ease-in-out infinite;
+}
+
+.float-idle-delayed {
+  animation: floatIdle 7s ease-in-out 1s infinite;
+}
+
+.float-idle-slow {
+  animation: floatIdle 8s ease-in-out 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-idle,
+  .float-idle-delayed,
+  .float-idle-slow {
+    animation: none;
+  }
+}
+
 /* ─── Lenis scroll ─────────────────────────────────────────── */
 html.lenis,
 html.lenis body {
