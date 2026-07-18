@@ -4,15 +4,14 @@
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
+  { label: 'Solutions', href: '/solutions' },
+  { label: 'Innovation', href: '/innovation' },
+  { label: 'Insights', href: '/insights' },
   { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'Products', href: '/products' },
-  { label: 'Careers', href: '/careers' },
-  { label: 'Contact', href: '/contact' },
 ]
 
 export const NAV_CTA = {
-  label: 'Book Consultation',
+  label: 'BOOK CONSULTATION',
   href: '/contact?type=consultation',
 }
 

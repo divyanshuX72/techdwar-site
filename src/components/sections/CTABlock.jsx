@@ -20,13 +20,13 @@ import { fadeUp, staggerContainer } from '@/animations/presets'
 const variantStyles = {
   default: 'bg-bg-secondary',
   accent: 'bg-accent',
-  dark: 'bg-primary dark:bg-surface-secondary',
+  dark: 'glass-card',
 }
 
 const textColors = {
   default: {},
-  accent: { heading: 'text-white', body: 'text-white/80' },
-  dark: { heading: 'text-white', body: 'text-white/70' },
+  accent: { heading: 'text-[#0A0D14]', body: 'text-[#0A0D14]/80' },
+  dark: { heading: 'text-heading', body: 'text-body' },
 }
 
 export default function CTABlock({

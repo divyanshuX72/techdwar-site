@@ -33,17 +33,9 @@ export default function Navbar() {
           'fixed top-0 left-0 right-0',
           'z-[var(--z-navbar)]',
           'transition-[background-color,border-color,backdrop-filter] duration-300',
-          isScrolled
-            ? [
-                'bg-[var(--navbar-bg-solid)]',
-                'backdrop-blur-xl',
-                'border-b border-[var(--navbar-border-solid)]',
-                'shadow-xs',
-              ]
-            : [
-                'bg-[var(--navbar-bg)]',
-                'border-b border-[var(--navbar-border)]',
-              ]
+          'bg-[var(--bg-secondary)]',
+          'border-b border-[var(--border-color)]',
+          'shadow-xs'
         )}
       >
         <div className="container-max">

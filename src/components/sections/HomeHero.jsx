@@ -37,10 +37,10 @@ export default function HomeHero() {
   const motionWrapper = prefersReducedMotion
     ? {}
     : {
-        variants: staggerContainer(0.12),
-        initial: 'hidden',
-        animate: 'visible',
-      }
+      variants: staggerContainer(0.12),
+      initial: 'hidden',
+      animate: 'visible',
+    }
 
   const item = prefersReducedMotion ? {} : { variants: fadeUp }
 

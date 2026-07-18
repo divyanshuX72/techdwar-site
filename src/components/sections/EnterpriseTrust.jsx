@@ -82,11 +82,11 @@ export default function EnterpriseTrust() {
   const staggerProps = prefersReducedMotion
     ? {}
     : {
-        variants: staggerContainer(0.08),
-        initial: 'hidden',
-        whileInView: 'visible',
-        viewport: { once: true, margin: '-80px' },
-      }
+      variants: staggerContainer(0.08),
+      initial: 'hidden',
+      whileInView: 'visible',
+      viewport: { once: true, margin: '-80px' },
+    }
 
   const itemProps = prefersReducedMotion ? {} : { variants: fadeUp }
 
@@ -127,7 +127,7 @@ export default function EnterpriseTrust() {
       {/* ─── 2. Business Metrics ──────────────────────────── */}
       <div className="mb-20 lg:mb-24">
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-6"
+          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border rounded-[var(--radius-xl)] overflow-hidden border border-border shadow-sm"
           {...staggerProps}
         >
           {BUSINESS_METRICS.map((stat) => (

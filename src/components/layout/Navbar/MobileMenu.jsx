@@ -54,20 +54,23 @@ export default function MobileMenu({ isOpen, onClose }) {
               {SITE.shortName}
             </Link>
 
-            <button
-              onClick={onClose}
-              className={cn(
-                'flex items-center justify-center',
-                'w-10 h-10 rounded-full',
-                'text-body hover:text-heading',
-                'hover:bg-[var(--bg-secondary)]',
-                'transition-colors duration-200',
-                'cursor-pointer'
-              )}
-              aria-label="Close menu"
-            >
-              <X className="h-5 w-5" strokeWidth={1.5} />
-            </button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                onClick={onClose}
+                className={cn(
+                  'flex items-center justify-center',
+                  'w-10 h-10 rounded-full',
+                  'text-body hover:text-heading',
+                  'hover:bg-[var(--bg-secondary)]',
+                  'transition-colors duration-200',
+                  'cursor-pointer'
+                )}
+                aria-label="Close menu"
+              >
+                <X className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
 
           {/* Navigation links */}
@@ -90,18 +93,15 @@ export default function MobileMenu({ isOpen, onClose }) {
             className="px-8 pb-12 flex flex-col gap-4"
           >
             <Button
-              variant="primary"
+              variant="solid"
               size="lg"
               arrow
-              className="w-full justify-center"
+              className="w-full justify-center !rounded-[2px]"
               onClick={onClose}
             >
               {NAV_CTA.label}
             </Button>
 
-            <div className="flex items-center justify-center pt-2">
-              <ThemeToggle />
-            </div>
           </motion.div>
         </motion.div>
       )}

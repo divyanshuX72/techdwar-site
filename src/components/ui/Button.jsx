@@ -18,15 +18,17 @@ import { useMagnetic } from '@/animations/magnetic'
 
 const variants = {
   primary:
-    'bg-primary text-[var(--bg-primary)] hover:opacity-90',
+    'bg-accent text-[#0A0D14] shadow-md shadow-accent/20 hover:bg-[var(--accent-hover)] hover:shadow-lg hover:shadow-accent/40 hover:-translate-y-0.5 transition-all duration-300',
   secondary:
-    'bg-[var(--bg-secondary)] text-heading border border-border hover:bg-[var(--surface-secondary)]',
+    'bg-transparent text-heading border border-[var(--border-color)] hover:border-accent hover:text-accent shadow-sm hover:shadow-md hover:shadow-accent/10 hover:-translate-y-0.5 transition-all duration-300',
   outline:
-    'bg-transparent text-heading border border-border hover:bg-[var(--bg-secondary)]',
+    'bg-transparent text-heading border border-[var(--border-color)] hover:bg-[var(--bg-secondary)]',
   ghost:
     'bg-transparent text-body hover:text-heading hover:bg-[var(--bg-secondary)]',
   accent:
-    'bg-accent text-white hover:bg-[var(--accent-hover)]',
+    'bg-accent text-[#0A0D14] shadow-md shadow-accent/20 hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition-all duration-300',
+  solid:
+    'bg-accent text-[#0A0D14] font-heading font-semibold tracking-widest uppercase !rounded-[2px] hover:bg-[var(--accent-hover)] transition-colors duration-200',
 }
 
 const sizes = {
@@ -55,9 +57,9 @@ const Button = forwardRef(function Button(
 
   const magneticHandlers = magnetic
     ? {
-        onMouseMove: magneticEffect.onMouseMove,
-        onMouseLeave: magneticEffect.onMouseLeave,
-      }
+      onMouseMove: magneticEffect.onMouseMove,
+      onMouseLeave: magneticEffect.onMouseLeave,
+    }
     : {}
 
   return (

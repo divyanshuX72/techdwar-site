@@ -29,8 +29,8 @@ export default function NavLink({
             ? 'text-heading'
             : 'text-body hover:text-heading',
           /* Active underline indicator */
-          'after:absolute after:bottom-0 after:left-0',
-          'after:h-[1.5px] after:bg-accent',
+          'after:absolute after:-bottom-1 after:left-0',
+          'after:h-[1px] after:bg-heading',
           'after:transition-all after:duration-300',
           isActive
             ? 'after:w-full'

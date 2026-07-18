@@ -1,78 +1,50 @@
-import { createContext, useState, useEffect, useCallback, useMemo } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react';
 
-export const ThemeContext = createContext(null)
+const ThemeContext = createContext();
 
-const STORAGE_KEY = 'techdwar-theme'
-
-/**
- * Determines the initial theme without causing a flash.
- * Priority: localStorage → system preference → light.
- */
-const getInitialTheme = () => {
-  if (typeof window === 'undefined') return 'light'
-
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'dark' || stored === 'light') return stored
-
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  return prefersDark ? 'dark' : 'light'
-}
-
-/**
- * ThemeProvider
- *
- * Manages light/dark mode with:
- * - localStorage persistence
- * - System preference detection
- * - Smooth CSS transition (handled in index.css)
- * - No FOUC (blocking script in index.html sets data-theme before React)
- */
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(getInitialTheme)
-
-  // Apply theme to DOM
-  useEffect(() => {
-    const root = document.documentElement
-    root.setAttribute('data-theme', theme)
-    localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
-
-  // Listen for system preference changes
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-
-    const handleChange = (e) => {
-      // Only respond if user hasn't explicitly set a preference
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (!stored) {
-        setThemeState(e.matches ? 'dark' : 'light')
-      }
+  const [theme, setTheme] = useState(() => {
+    // Check localStorage first
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      return savedTheme;
     }
-
-    mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
-  }, [])
-
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'))
-  }, [])
-
-  const setTheme = useCallback((newTheme) => {
-    if (newTheme === 'light' || newTheme === 'dark') {
-      setThemeState(newTheme)
+    // Fall back to system preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      return 'light';
     }
-  }, [])
+    return 'dark'; // Default theme
+  });
 
-  const isDark = theme === 'dark'
+  useEffect(() => {
+    // Apply theme to document element
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    // Save to local storage
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
-  const value = useMemo(
-    () => ({ theme, isDark, toggleTheme, setTheme }),
-    [theme, isDark, toggleTheme, setTheme]
-  )
+  const toggleTheme = () => {
+    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+  };
 
   return (
-    <ThemeContext.Provider value={value}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
-  )
+  );
+}
+
+export function useTheme() {
+  const context = useContext(ThemeContext);
+  if (context === undefined) {
+    throw new Error('useTheme must be used within a ThemeProvider');
+  }
+  return context;
 }

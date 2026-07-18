@@ -16,11 +16,11 @@ import { hoverLift } from '@/animations/presets'
 
 const variants = {
   default:
-    'bg-surface border border-border',
+    'glass-card',
   elevated:
-    'bg-surface border border-border shadow-md',
+    'glass-card shadow-lg',
   outlined:
-    'bg-transparent border border-border',
+    'bg-transparent border border-[var(--border-color)]',
   ghost:
     'bg-transparent border border-transparent',
 }

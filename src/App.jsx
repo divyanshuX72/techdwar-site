@@ -2,8 +2,8 @@ import { Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { HelmetProvider } from 'react-helmet-async'
-import { ThemeProvider } from '@/contexts/ThemeContext'
 import { LenisProvider } from '@/animations/lenis'
+import { ThemeProvider } from '@/contexts/ThemeContext'
 import Navbar from '@/components/layout/Navbar/Navbar'
 import Footer from '@/components/layout/Footer/Footer'
 import ErrorBoundary from '@/components/layout/ErrorBoundary'
@@ -64,3 +64,4 @@ export default function App() {
     </ThemeProvider>
   )
 }
+

@@ -110,11 +110,11 @@ export default function ServicesShowcase() {
   const staggerProps = prefersReducedMotion
     ? {}
     : {
-        variants: staggerContainer(0.1),
-        initial: 'hidden',
-        whileInView: 'visible',
-        viewport: { once: true, margin: '-80px' },
-      }
+      variants: staggerContainer(0.1),
+      initial: 'hidden',
+      whileInView: 'visible',
+      viewport: { once: true, margin: '-80px' },
+    }
 
   const itemProps = prefersReducedMotion ? {} : { variants: fadeUp }
 
