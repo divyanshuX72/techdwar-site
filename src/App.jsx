@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { HelmetProvider } from 'react-helmet-async'
 import { LenisProvider } from '@/animations/lenis'
@@ -35,19 +35,19 @@ export default function App() {
             <SkipLink />
             <ScrollRestoration />
 
-            <div className="flex flex-col min-h-screen" id="main-content">
+            <div className="flex flex-col min-h-screen">
               <Navbar />
 
-              <div className="flex-1">
+              <div className="flex-1" id="main-content" tabIndex={-1}>
                 <ErrorBoundary>
                   <AnimatePresence mode="wait">
                     <Suspense fallback={<PageLoader />}>
                       <Routes>
-                        {routes.map(({ path, component: Component }) => (
+                        {routes.map(({ path, component: Component, redirectTo }) => (
                           <Route
                             key={path}
                             path={path}
-                            element={<Component />}
+                            element={redirectTo ? <Navigate to={redirectTo} replace /> : <Component />}
                           />
                         ))}
                       </Routes>

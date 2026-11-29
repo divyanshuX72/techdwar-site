@@ -44,14 +44,14 @@ export const PAGE_META = {
   about: {
     title: 'About',
     description:
-      'The team, culture, and values behind TechDwar Technologies. Building enterprise software with craft and commitment since 2018.',
-    keywords: ['about TechDwar', 'software company India', 'engineering team', 'company culture'],
-    ogImage: `${BASE_URL}/og/about.jpg`,
+      'Meet the founders of TechDwar Technologies, a micro enterprise in Vasai East building custom software, websites, mobile apps and business automation.',
+    keywords: ['TechDwar Technologies', 'custom software development', 'business automation', 'Vasai East'],
+    ogImage: `${BASE_URL}/brand/techdwar-bright.png`,
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'About TechDwar Technologies',
-      description: 'Learn about our team, mission, values, and journey.',
+      description: 'Meet the founders and explore the April 2026 registration milestones of TechDwar Technologies.',
       url: `${BASE_URL}/about`,
     },
   },
@@ -59,8 +59,8 @@ export const PAGE_META = {
   services: {
     title: 'Services',
     description:
-      'Web applications, mobile development, enterprise software, cloud solutions, business automation, and digital transformation.',
-    keywords: ['software services', 'web development', 'mobile development', 'cloud solutions', 'enterprise software'],
+      'Custom software development, website development, mobile apps, business automation, digital marketing, cloud solutions and digital transformation.',
+    keywords: ['custom software development', 'website development', 'mobile app development', 'business automation', 'digital marketing'],
     ogImage: `${BASE_URL}/og/services.jpg`,
     structuredData: {
       '@context': 'https://schema.org',
@@ -77,8 +77,8 @@ export const PAGE_META = {
   products: {
     title: 'Products',
     description:
-      'Enterprise-grade software products: DentalOne for dental clinics, PayNest Pro for payroll, and NyaySaathi for legal case management.',
-    keywords: ['DentalOne', 'PayNest Pro', 'NyaySaathi', 'software products', 'SaaS'],
+      'Live software products from TechDwar: DentalOne for dental clinics, MailStorm for email campaigns, and PayNest Pro for HR and payroll teams.',
+    keywords: ['DentalOne', 'MailStorm', 'PayNest Pro', 'software products'],
     ogImage: `${BASE_URL}/og/products.jpg`,
     structuredData: null,
   },
@@ -86,8 +86,8 @@ export const PAGE_META = {
   careers: {
     title: 'Careers',
     description:
-      'Join TechDwar Technologies. We are hiring engineers, designers, and strategists who build what matters.',
-    keywords: ['TechDwar careers', 'software jobs India', 'engineering jobs', 'tech careers Jhansi'],
+      'Interested in working with TechDwar Technologies? Get in touch with our team.',
+    keywords: ['TechDwar careers', 'software development', 'Vasai'],
     ogImage: `${BASE_URL}/og/careers.jpg`,
     structuredData: {
       '@context': 'https://schema.org',

@@ -12,7 +12,7 @@ export const privacyPolicy = {
     {
       title: 'Introduction',
       content:
-        'TechDwar Technologies Private Limited ("TechDwar", "we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.',
+        'TechDwar ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.',
     },
     {
       title: 'Information We Collect',

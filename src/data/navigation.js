@@ -20,11 +20,12 @@ export const breadcrumbLabels = {
  * Service page sub-navigation (prev/next).
  */
 export const serviceNavigation = [
-  { slug: 'web-applications', label: 'Web Applications' },
-  { slug: 'mobile-development', label: 'Mobile Development' },
-  { slug: 'enterprise-software', label: 'Enterprise Software' },
-  { slug: 'cloud-solutions', label: 'Cloud Solutions' },
+  { slug: 'enterprise-software', label: 'Custom Software Development' },
+  { slug: 'web-applications', label: 'Website Development' },
+  { slug: 'mobile-development', label: 'Mobile App Development' },
   { slug: 'business-automation', label: 'Business Automation' },
+  { slug: 'digital-marketing', label: 'Digital Marketing' },
+  { slug: 'cloud-solutions', label: 'Cloud Solutions' },
   { slug: 'digital-transformation', label: 'Digital Transformation' },
 ]
 
@@ -33,8 +34,8 @@ export const serviceNavigation = [
  */
 export const productNavigation = [
   { slug: 'dentalone', label: 'DentalOne' },
+  { slug: 'mailstorm', label: 'MailStorm' },
   { slug: 'paynest-pro', label: 'PayNest Pro' },
-  { slug: 'nyaysaathi', label: 'NyaySaathi' },
 ]
 
 /**

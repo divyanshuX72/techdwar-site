@@ -1,50 +1,50 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react'
 
-const ThemeContext = createContext();
+const ThemeContext = createContext()
+const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+
+function readPreference() {
+  try {
+    for (const key of ['theme', 'techdwar-theme']) {
+      const value = localStorage.getItem(key)
+      if (value === 'light' || value === 'dark') return value
+    }
+  } catch { /* Storage can be unavailable in private contexts. */ }
+  return null
+}
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    // Check localStorage first
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme;
-    }
-    // Fall back to system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      return 'light';
-    }
-    return 'dark'; // Default theme
-  });
+  const [theme, setTheme] = useState(() => readPreference() || systemTheme())
+  const [explicit, setExplicit] = useState(() => Boolean(readPreference()))
+
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('dark', theme === 'dark')
+    root.classList.toggle('light', theme === 'light')
+    root.dataset.theme = theme
+    root.style.colorScheme = theme
+  }, [theme])
 
   useEffect(() => {
-    // Apply theme to document element
-    const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.remove('dark');
-      root.classList.add('light');
-    } else {
-      root.classList.remove('light');
-      root.classList.add('dark');
-    }
-    // Save to local storage
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    if (explicit) return
+    const query = window.matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => setTheme(systemTheme())
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [explicit])
 
-  const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
-  };
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    setExplicit(true)
+    setTheme(next)
+    try { localStorage.setItem('theme', next) } catch { /* The choice still applies in this tab. */ }
+  }
 
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
 }
 
 export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
+  const context = useContext(ThemeContext)
+  if (!context) throw new Error('useTheme must be used within a ThemeProvider')
+  return context
 }

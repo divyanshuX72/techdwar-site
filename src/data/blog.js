@@ -3,25 +3,38 @@
  *
  * Structured blog article entries.
  * Content is stored as structured text (not JSX).
- * Cover images reference /public/images/blog/ directory.
+ * Cover images reference the editorial image collection.
  */
 
 export const blogCategories = ['Engineering', 'Product', 'Culture', 'Industry']
 
 export const blog = [
   {
+    id: 'starting-a-software-project',
+    slug: 'starting-a-software-project',
+    title: 'Starting a Software Project: Where to Begin',
+    category: 'Product',
+    date: '2026-04-06',
+    readingTime: '5 min read',
+    coverImage: '/images/editorial/delivery-workshop.jpg',
+    summary: 'Start with the people, the workflow and the problem you want to solve.',
+    content: 'Before choosing features or technology, describe who will use the software and how their work happens today. Identify the steps that cause delays, agree on the most important outcome, and use those details to plan a practical first version.',
+    tags: ['Planning', 'Product Strategy', 'Workflow', 'MVP'],
+    featured: false,
+  },
+  {
     id: 'why-we-chose-react-for-enterprise',
     slug: 'why-we-chose-react-for-enterprise',
-    title: 'Why We Chose React for Enterprise Applications',
+    title: 'Building Business Applications with React',
     category: 'Engineering',
     author: {
       name: 'Priya Mehta',
       role: 'CTO',
       avatar: '/images/team/priya-mehta.jpg',
     },
-    date: '2025-06-15',
+    date: '2026-07-15',
     readingTime: '8 min read',
-    coverImage: '/images/blog/react-enterprise.jpg',
+    coverImage: '/images/editorial/engineering-desk.webp',
     summary:
       'After evaluating Angular, Vue, and Svelte for our enterprise projects, we standardised on React. Here is our reasoning — and what we would do differently today.',
     content:
@@ -43,9 +56,9 @@ export const blog = [
       role: 'Head of Design',
       avatar: '/images/team/ankit-verma.jpg',
     },
-    date: '2025-05-28',
+    date: '2026-06-28',
     readingTime: '6 min read',
-    coverImage: '/images/blog/designing-trust.jpg',
+    coverImage: '/images/editorial/design-review.webp',
     summary:
       'Enterprise users do not want delight. They want confidence. Here is how we design interfaces that earn trust through clarity, consistency, and predictability.',
     content:
@@ -67,9 +80,9 @@ export const blog = [
       role: 'CEO',
       avatar: '/images/team/rahul-sharma.jpg',
     },
-    date: '2025-05-10',
+    date: '2026-06-10',
     readingTime: '5 min read',
-    coverImage: '/images/blog/spreadsheets-to-software.jpg',
+    coverImage: '/images/editorial/finance.webp',
     summary:
       'Every growing business reaches a point where spreadsheets become a liability. Here is how to recognise when that moment has arrived and what to do about it.',
     content:
@@ -84,16 +97,16 @@ export const blog = [
   {
     id: 'building-remote-engineering-culture',
     slug: 'building-remote-engineering-culture',
-    title: 'Building a Remote-First Engineering Culture in India',
+    title: 'Building a Thoughtful Remote Work Culture',
     category: 'Culture',
     author: {
       name: 'Deepak Kumar',
       role: 'Head of Engineering',
       avatar: '/images/team/deepak-kumar.jpg',
     },
-    date: '2025-04-22',
+    date: '2026-05-22',
     readingTime: '7 min read',
-    coverImage: '/images/blog/remote-culture.jpg',
+    coverImage: '/images/editorial/contact-discussion.jpg',
     summary:
       'How we built an engineering team that delivers enterprise-quality work from a Tier 2 city — and why location stopped mattering years ago.',
     content:
@@ -108,16 +121,16 @@ export const blog = [
   {
     id: 'api-design-principles',
     slug: 'api-design-principles',
-    title: 'API Design Principles We Follow on Every Project',
+    title: 'Practical Principles for API Design',
     category: 'Engineering',
     author: {
       name: 'Vikram Patel',
       role: 'Senior Software Engineer',
       avatar: '/images/team/vikram-patel.jpg',
     },
-    date: '2025-04-08',
+    date: '2026-05-08',
     readingTime: '10 min read',
-    coverImage: '/images/blog/api-design.jpg',
+    coverImage: '/images/editorial/delivery-detail.webp',
     summary:
       'Our API design standards cover naming, versioning, error handling, pagination, and documentation. These are the rules every TechDwar engineer follows.',
     content:
@@ -132,16 +145,16 @@ export const blog = [
   {
     id: 'dental-software-market',
     slug: 'dental-software-market',
-    title: 'Why We Built DentalOne: Understanding the Dental Software Market',
+    title: 'Making Everyday Work Easier for Dental Clinics',
     category: 'Product',
     author: {
       name: 'Rahul Sharma',
       role: 'CEO',
       avatar: '/images/team/rahul-sharma.jpg',
     },
-    date: '2025-03-20',
+    date: '2026-04-20',
     readingTime: '6 min read',
-    coverImage: '/images/blog/dental-market.jpg',
+    coverImage: '/images/editorial/clinical.webp',
     summary:
       'The dental software market in India is fragmented, overpriced, and underserving small clinics. Here is how DentalOne aims to change that.',
     content:
@@ -175,3 +188,5 @@ export function getFeaturedPosts(limit = 3) {
 export function getBlogByCategory(category) {
   return blog.filter((b) => b.category === category)
 }
+
+export const latestPosts = [...blog].sort((a, b) => b.date.localeCompare(a.date))

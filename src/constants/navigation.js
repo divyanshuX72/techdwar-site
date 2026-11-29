@@ -1,18 +1,15 @@
-/**
- * TechDwar Technologies — Navigation data.
- */
-
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Innovation', href: '/innovation' },
-  { label: 'Insights', href: '/insights' },
+  { label: 'Services', href: '/services' },
+  { label: 'Products', href: '/products' },
   { label: 'About', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const NAV_CTA = {
-  label: 'BOOK CONSULTATION',
-  href: '/contact?type=consultation',
+  label: 'Book a Consultation',
+  href: '/contact?intent=consultation',
 }
 
 export const FOOTER_LINKS = {
@@ -29,12 +26,13 @@ export const FOOTER_LINKS = {
   services: {
     title: 'Services',
     links: [
-      { label: 'Web Applications', href: '/services#web' },
-      { label: 'Mobile Applications', href: '/services#mobile' },
-      { label: 'Enterprise Software', href: '/services#enterprise' },
-      { label: 'Cloud Solutions', href: '/services#cloud' },
-      { label: 'Business Automation', href: '/services#automation' },
-      { label: 'Digital Transformation', href: '/services#transformation' },
+      { label: 'Custom Software', href: '/services#enterprise-software' },
+      { label: 'Website Development', href: '/services#web-applications' },
+      { label: 'Mobile Apps', href: '/services#mobile-development' },
+      { label: 'Business Automation', href: '/services#business-automation' },
+      { label: 'Digital Marketing', href: '/services#digital-marketing' },
+      { label: 'Cloud Solutions', href: '/services#cloud-solutions' },
+      { label: 'Digital Transformation', href: '/services#digital-transformation' },
     ],
   },
   products: {

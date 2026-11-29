@@ -1,0 +1,32 @@
+.overview-page { width: 100%; padding-block: clamp(7.5rem, 10vw, 10rem) clamp(3rem, 7vw, 7rem); }
+.overview-page h1 { font-size: clamp(2.8rem, 5.5vw, 5rem); letter-spacing: -.06em; line-height: 1.05; }
+.overview-lead { margin-top: 1.25rem; max-width: 32em; font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
+.overview-story, .service-index, .product-index { margin-top: clamp(2rem, 4vw, 4rem); }
+.overview-story { max-width: 58ch; border-top: 1px solid var(--border-color); padding-top: 1.5rem; }
+.overview-story p + p { margin-top: 1rem; }
+.overview-story a, .product-actions a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 550; color: var(--heading); }
+.overview-story a { margin-top: 1rem; }
+.overview-page a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.service-index { max-width: 52rem; list-style: none; border-top: 1px solid var(--border-color); }
+.service-index a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--border-color); font-size: 1.15rem; color: var(--heading); }
+.product-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.product-index article { border-top: 1px solid var(--border-color); padding-top: 1.25rem; }
+.product-index h2 { font-size: 1.65rem; letter-spacing: -.04em; }
+.product-index p { margin-block: .6rem 1rem; max-width: 32ch; }
+.product-actions { display: flex; gap: 0 1.25rem; flex-wrap: wrap; }
+.product-index .editorial-photo { margin-bottom: 1.25rem; }
+.about-feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 4rem); }
+.about-feature .overview-story { margin-top: 0; }
+.about-feature .editorial-photo { aspect-ratio: 1.6; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-index a span { transition: transform 200ms ease-out; }
+  .service-index a:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
+}
+@media (max-width: 46rem) {
+  .product-index, .about-feature { grid-template-columns: 1fr; }
+}
+.overview-anchor { scroll-margin-top: 6rem; }
+
+.service-index > li { padding-top: 1.6rem; }
+.service-index h3, .product-index h3 { margin-block: .85rem .3rem; font-size: 1rem; }
+.service-index li ul, .product-index article ul { padding-left: 1.25rem; list-style: disc; }

@@ -1,82 +1,42 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Menu } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { cn } from '@/utils/cn'
-import { navbarVariants } from '@/animations/presets'
-import { useScrollDirection } from '@/hooks/useScrollDirection'
-import DesktopNav from './DesktopNav'
+import { usePageScrolled } from '@/hooks/usePageScrolled'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
+import ThemeToggle from '@/components/ui/ThemeToggle'
+import Brand from './Brand'
+import PageNavigation from './PageNavigation'
 import MobileMenu from './MobileMenu'
-import { SITE } from '@/constants/site'
+import '@/styles/navigation.css'
 
-/**
- * Navbar — Main site navigation.
- *
- * Behavior:
- * - Transparent at top of page
- * - Solid with glass blur after scrolling past 80px
- * - Hides on scroll-down, shows on scroll-up
- * - Smooth transitions for all state changes
- */
-export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { scrollDirection, isScrolled } = useScrollDirection(10)
-
-  const showNavbar = scrollDirection === 'up' || !isScrolled
-
+function Header({ home, desktop }) {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const openerRef = useRef(null)
+  const isScrolled = usePageScrolled()
   return (
     <>
-      <motion.header
-        variants={navbarVariants}
-        animate={showNavbar ? 'visible' : 'hidden'}
-        className={cn(
-          'fixed top-0 left-0 right-0',
-          'z-[var(--z-navbar)]',
-          'transition-[background-color,border-color,backdrop-filter] duration-300',
-          'bg-[var(--bg-secondary)]',
-          'border-b border-[var(--border-color)]',
-          'shadow-xs'
-        )}
-      >
-        <div className="container-max">
-          <div className="flex items-center justify-between h-[72px] lg:h-[80px]">
-            {/* Desktop */}
-            <DesktopNav />
-
-            {/* Mobile header */}
-            <div className="flex items-center justify-between w-full lg:hidden">
-              <Link
-                to="/"
-                className="text-xl font-heading font-bold text-heading tracking-tight"
-                aria-label={`${SITE.shortName} Home`}
-              >
-                {SITE.shortName}
-              </Link>
-
-              <button
-                onClick={() => setMobileMenuOpen(true)}
-                className={cn(
-                  'flex items-center justify-center',
-                  'w-10 h-10 rounded-full',
-                  'text-body hover:text-heading',
-                  'hover:bg-[var(--bg-secondary)]',
-                  'transition-colors duration-200',
-                  'cursor-pointer'
-                )}
-                aria-label="Open menu"
-              >
-                <Menu className="h-5 w-5" strokeWidth={1.5} />
+      <header className="td-header" data-tinted={!home || isScrolled}>
+        <div className="td-nav-bar container-max">
+          <Brand />
+          {desktop && <PageNavigation />}
+          <div className="td-nav-actions">
+            <ThemeToggle />
+            {!desktop && (
+              <button ref={openerRef} className="td-icon td-menu-opener" type="button" aria-label="Open menu"
+                aria-expanded={mobileOpen} aria-haspopup="dialog" onClick={() => setMobileOpen(true)}>
+                <Menu size={21} aria-hidden="true" />
               </button>
-            </div>
+            )}
           </div>
         </div>
-      </motion.header>
-
-      {/* Mobile menu overlay */}
-      <MobileMenu
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-      />
+      </header>
+      {mobileOpen && <MobileMenu openerRef={openerRef} onClose={() => setMobileOpen(false)} />}
     </>
   )
+}
+
+export default function Navbar() {
+  const location = useLocation()
+  const desktop = useMediaQuery('(min-width: 60rem)')
+  return <Header key={`${location.pathname}-${desktop}`} desktop={desktop} home={location.pathname === '/'} />
 }

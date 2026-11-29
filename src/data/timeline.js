@@ -46,7 +46,7 @@ export const timeline = [
     year: '2024',
     title: 'Product Portfolio Expansion',
     description:
-      'Launched PayNest Pro beta and began development of NyaySaathi. Team grew to 50+ professionals.',
+      'Expanded the product suite with PayNest Pro and MailStorm while growing the engineering team.',
   },
   {
     year: '2025',

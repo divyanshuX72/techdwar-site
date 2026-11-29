@@ -8,6 +8,55 @@
 
 const MEDIA_BASE = '/images'
 
+export const homepagePhoto = {
+  monogram: {
+    src: '/brand/td-monogram-1280.jpg',
+    srcSet: '/brand/td-monogram-640.jpg 640w, /brand/td-monogram-1280.jpg 1280w',
+    width: 1280,
+    height: 960,
+    alt: 'TechDwar’s TD monogram in ivory and brushed brass.',
+  },
+  // Pexels: ThisIsEngineering 3861958, picjumbo.com 196646, Kevin Ku 577585.
+  engineering: { src: '/images/editorial/engineering-desk.webp', alt: 'An engineer reviews code at a dual-monitor workstation.' },
+  process: { src: '/images/editorial/design-review.webp', alt: 'A blue pen and phone beside hand-drawn interface wireframes.' },
+  detail: { src: '/images/editorial/delivery-detail.webp', alt: 'Lines of code seen through a pair of glasses in front of a monitor.' },
+}
+
+// Editorial photographs of the work each product supports, sourced from Pexels.
+// Photo IDs: Cedric Fauntleroy 4270093 and 4269204, Lukas 590016, Pixabay 159711.
+export const productPhotography = {
+  dentalone: {
+    src: '/images/editorial/clinical.webp',
+    width: 960,
+    height: 640,
+    alt: 'Clinic photograph of a dental clinician reviewing a radiograph on a tablet with a patient.',
+  },
+  mailstorm: {
+    src: '/images/editorial/mailstorm-campaign.webp',
+    width: 1200,
+    height: 800,
+    alt: 'Illustration of a designer preparing a botanical email newsletter with a scheduling calendar open on a laptop.',
+  },
+  'paynest-pro': {
+    src: '/images/editorial/finance.webp',
+    width: 960,
+    height: 636,
+    alt: 'Editorial desk photograph showing printed payroll charts and summary sheets beside a laptop.',
+  },
+}
+
+export const consultationPhoto = {
+  src: '/images/editorial/consultation.webp',
+  alt: 'A dentist discusses a dental image with a patient.',
+}
+
+export const contactPhoto = {
+  src: '/images/editorial/contact-discussion.jpg',
+  width: 1280,
+  height: 714,
+  alt: 'Two colleagues seated at a wooden table beside a window, one drawing a connection on a paper workflow sketch with a pencil while the other turns a laptop toward the discussion.',
+}
+
 /**
  * Media directory structure.
  * All paths are relative to /public/images/.
@@ -37,13 +86,28 @@ export const placeholders = {
 /**
  * Client/partner logos for LogoCloud section.
  */
+export const wavelengthEnterprise = {
+  name: 'Wavelength Enterprises',
+  src: '/images/editorial/wavelength-logo.png',
+}
+
+export const apnaDental = {
+  name: 'Apna Dental Clinic',
+  src: '/images/editorial/apna-dental-logo.webp',
+  website: 'https://apnadental.netlify.app/',
+  source: 'https://github.com/divyanshuX72/apna-dental-care',
+}
+
+export const eagleCoy = {
+  name: 'Eagle Coy Adventures',
+  src: '/images/editorial/eagle-coy-logo.svg',
+  website: 'https://eaglecoyadventures.com/',
+}
+
 export const clientLogos = [
-  { name: 'Client 1', src: `${MEDIA_BASE}/logos/client-1.svg`, alt: 'Client 1 logo' },
-  { name: 'Client 2', src: `${MEDIA_BASE}/logos/client-2.svg`, alt: 'Client 2 logo' },
-  { name: 'Client 3', src: `${MEDIA_BASE}/logos/client-3.svg`, alt: 'Client 3 logo' },
-  { name: 'Client 4', src: `${MEDIA_BASE}/logos/client-4.svg`, alt: 'Client 4 logo' },
-  { name: 'Client 5', src: `${MEDIA_BASE}/logos/client-5.svg`, alt: 'Client 5 logo' },
-  { name: 'Client 6', src: `${MEDIA_BASE}/logos/client-6.svg`, alt: 'Client 6 logo' },
+  wavelengthEnterprise,
+  apnaDental,
+  eagleCoy,
 ]
 
 /**

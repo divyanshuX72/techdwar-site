@@ -1,3 +1,4 @@
+import ActionLabel from '@/components/ui/ActionLabel'
 import { forwardRef } from 'react'
 import { motion } from 'framer-motion'
 import { Loader2, ArrowRight } from 'lucide-react'
@@ -54,6 +55,7 @@ const Button = forwardRef(function Button(
 ) {
   const magneticEffect = useMagnetic({ strength: 0.2 })
   const ref = magnetic ? magneticEffect.ref : externalRef
+  const sweep = arrow && !loading && !icon && typeof children === 'string'
 
   const magneticHandlers = magnetic
     ? {
@@ -90,9 +92,13 @@ const Button = forwardRef(function Button(
         <span className="shrink-0">{icon}</span>
       )}
 
-      <span>{children}</span>
+      {sweep ? (
+        <ActionLabel sweep={['primary', 'solid', 'accent'].includes(variant) ? 'solid' : 'outline'}>{children}</ActionLabel>
+      ) : (
+        <span>{typeof children === 'string' ? <ActionLabel>{children}</ActionLabel> : children}</span>
+      )}
 
-      {arrow && !loading && (
+      {arrow && !loading && !sweep && (
         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
       )}
     </motion.button>

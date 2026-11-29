@@ -191,13 +191,69 @@ export const mobileMenuItemVariants = {
 /* ─── Image reveal ─────────────────────────────────────────── */
 export const imageRevealVariants = {
   hidden: {
-    clipPath: 'inset(0 0 100% 0)',
-    scale: 1.15,
+    clipPath: 'inset(9% 0 3% 0)',
+    opacity: 0.65,
   },
   visible: {
-    clipPath: 'inset(0 0 0% 0)',
+    clipPath: 'inset(0)',
+    opacity: 1,
+    transition: { duration: 0.48, ease: easing.outExpo },
+  },
+}
+
+/* ─── Mosaic image reveal (6 architectural tiles + subtle settle) ── */
+export const MOSAIC_DELAYS = {
+  diagonal: [0, 0.055, 0.11, 0.075, 0.13, 0.185],
+  reverse: [0.11, 0.055, 0, 0.185, 0.13, 0.075],
+  up: [0.12, 0.15, 0.12, 0, 0.04, 0],
+}
+
+export const mosaicScaleVariants = {
+  hidden: { scale: 1.045 },
+  visible: {
     scale: 1,
-    transition: { duration: 1.2, ease: easing.outExpo },
+    transition: { duration: 0.68, ease: easing.outExpo },
+  },
+}
+
+export const mosaicTileVariants = {
+  hidden: { scaleY: 1, opacity: 1 },
+  visible: ({ delay }) => ({
+    scaleY: 0,
+    opacity: 0,
+    transition: {
+      scaleY: { duration: 0.46, delay, ease: easing.outExpo },
+      opacity: { duration: 0.28, delay: delay + 0.16, ease: easing.outCubic },
+    },
+  }),
+}
+
+/* ─── Scroll-story section primitives ──────────────────────── */
+export const storyFadeUp = (delay = 0) => ({
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.46, delay, ease: easing.outQuart },
+  },
+})
+
+export const storyListVariants = (delayChildren = 0.2) => ({
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.055,
+      delayChildren,
+    },
+  },
+})
+
+export const storyListItem = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.38, ease: easing.outQuart },
   },
 }
 

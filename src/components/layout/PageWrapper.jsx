@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import { pageTransition } from '@/animations/presets'
@@ -29,6 +29,7 @@ export default function PageWrapper({
   ...props
 }) {
   const location = useLocation()
+  const reduced = useReducedMotion()
   const canonicalUrl = `${SEO_DEFAULTS.url || 'https://techdwar.com'}${location.pathname}`
   const pageTitle = title ? SEO_DEFAULTS.titleTemplate.replace('%s', title) : SEO_DEFAULTS.defaultTitle
 
@@ -67,9 +68,9 @@ export default function PageWrapper({
       </Helmet>
 
       <motion.main
-        initial="initial"
+        initial={reduced ? false : 'initial'}
         animate="animate"
-        exit="exit"
+        exit={reduced ? undefined : 'exit'}
         variants={pageTransition}
         className={cn('min-h-screen flex flex-col', className)}
         {...props}

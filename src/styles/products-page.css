@@ -1,0 +1,509 @@
+/* ═══════════════════════════════════════════════════════════════
+   TechDwar Technologies — Products Page
+   Unified two-column product family layout modelled on DentalOne
+   ═══════════════════════════════════════════════════════════════ */
+
+.products-page {
+  --prod-gold: #b79453;
+  --prod-accent-ink: #e2be67;
+  --prod-card-bg: var(--bg-secondary);
+  width: 100%;
+  overflow-x: clip;
+}
+
+.light .products-page {
+  --prod-gold: #b39252;
+  --prod-accent-ink: #775319;
+}
+
+.products-page :where(a, button, input):focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 3px;
+}
+
+/* ─── Opening Header & Jump Nav ─────────────────────────────── */
+.products-opening {
+  width: 100%;
+  padding-top: clamp(5.75rem, 7.2vw, 7rem);
+  padding-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.products-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--prod-accent-ink);
+}
+
+.products-eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  background: var(--prod-gold);
+}
+
+.products-headline {
+  font-size: clamp(2rem, 4.1vw, 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  max-width: 24ch;
+}
+
+.products-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin-top: 1.15rem;
+}
+
+.products-jump-sep {
+  color: var(--muted);
+  user-select: none;
+}
+
+.products-jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--prod-gold);
+  transition: color 180ms ease-out, text-decoration-color 180ms ease-out;
+}
+
+.products-jump-link:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* ─── Product Stories Stack ─────────────────────────────────── */
+.products-stories {
+  display: grid;
+  gap: clamp(1.75rem, 3.25vw, 2.75rem);
+  padding-bottom: clamp(4rem, 7.5vw, 6.5rem);
+}
+
+.product-story {
+  padding: clamp(1.4rem, 3.25vw, 3rem);
+  background: var(--prod-card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.product-story-flagship {
+  padding: clamp(1.5rem, 3.4vw, 3.2rem);
+  border-top: 2px solid var(--prod-gold);
+}
+
+/* ─── Unified Two-Column Spread (Image + Details) ───────────── */
+.product-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4.25vw, 4rem);
+}
+
+.product-spread--reverse {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.12fr);
+}
+
+.product-spread--reverse .product-media-col {
+  order: 2;
+}
+
+.product-spread--reverse .product-details-col {
+  order: 1;
+}
+
+.product-media-col {
+  margin: 0;
+  min-width: 0;
+}
+
+.product-media-col .editorial-photo {
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--border-color);
+}
+
+.product-details-col {
+  min-width: 0;
+}
+
+/* ─── Details Column Typography & Spacing ───────────────────── */
+.product-story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--prod-accent-ink);
+}
+
+.product-story-built {
+  color: var(--body);
+  font-weight: 500;
+}
+
+.product-story-title {
+  font-size: clamp(1.55rem, 2.75vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.product-story-flagship .product-story-title {
+  font-size: clamp(1.7rem, 2.95vw, 2.55rem);
+}
+
+.product-story-copy {
+  margin-top: 0.9rem;
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.08vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--body);
+}
+
+/* ─── Action Buttons at End of Details ──────────────────────── */
+.product-story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+  margin-top: 1.35rem;
+}
+
+.product-demo-btn,
+.product-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+}
+
+/* ─── Shared Workflow Slot Styling ──────────────────────────── */
+.product-step-workflow {
+  margin-block: 1.25rem 0;
+  padding-block: 0.85rem 0.95rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.product-step-workflow legend {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+/* DentalOne horizontal step track */
+.product-step-workflow .workflow-steps {
+  margin-top: 0.65rem;
+}
+
+.product-step-workflow .workflow-step {
+  min-height: 44px;
+}
+
+.product-step-workflow .workflow-caption {
+  display: grid;
+  margin-top: 0.75rem;
+}
+
+.product-step-workflow .workflow-caption p {
+  grid-area: 1 / 1;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--heading);
+  transition: opacity 180ms ease-out;
+}
+
+.product-step-workflow .workflow-caption [aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.product-step-workflow .workflow-caption [data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* MailStorm compact workflow inside details */
+.mailstorm-tab-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.mailstorm-tab {
+  position: relative;
+  cursor: pointer;
+}
+
+.mailstorm-tab input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+.mailstorm-tab span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.42rem;
+  background: var(--surface);
+  color: var(--body);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.mailstorm-tab input:checked + span {
+  background: var(--heading);
+  color: var(--bg-primary);
+  border-color: var(--heading);
+}
+
+.mailstorm-tab input:focus-visible + span {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
+
+.mailstorm-stage {
+  display: grid;
+  margin-top: 0.85rem;
+}
+
+.mailstorm-panel {
+  grid-area: 1 / 1;
+  transition: opacity 180ms ease-out;
+}
+
+.mailstorm-panel[aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mailstorm-panel[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.mailstorm-step-label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--prod-accent-ink);
+  margin-bottom: 0.55rem;
+}
+
+.mailstorm-rows {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mailstorm-rows > div {
+  padding: 0.62rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+}
+
+.mailstorm-rows dt {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.mailstorm-rows dd {
+  margin-top: 0.15rem;
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.workflow-example-note {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--body);
+}
+
+/* PayNest Pro compact sequence inside details */
+.paynest-step-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.paynest-step-label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.paynest-step-label input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+.paynest-step-card {
+  display: block;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.paynest-step-label input:checked + .paynest-step-card {
+  border-color: var(--prod-gold);
+  background: var(--bg-primary);
+}
+
+.paynest-step-label input:focus-visible + .paynest-step-card {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
+
+.paynest-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.paynest-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 650;
+  color: var(--heading);
+  flex: none;
+}
+
+.paynest-step-label input:checked + .paynest-step-card .paynest-step-num {
+  background: var(--heading);
+  color: var(--bg-primary);
+  border-color: var(--heading);
+}
+
+.paynest-step-title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.paynest-step-icon {
+  margin-left: auto;
+  color: var(--body);
+  flex: none;
+}
+
+.paynest-step-detail {
+  display: block;
+  margin-top: 0.28rem;
+  padding-left: 2.05rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--body);
+}
+
+/* ─── Desktop Photograph Colour Behaviour ───────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  .products-page .editorial-photo img {
+    filter: grayscale(1);
+  }
+
+  .products-page .editorial-photo:hover img,
+  .product-story:has(:focus-visible) .editorial-photo img {
+    filter: grayscale(0);
+  }
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .products-jump-link,
+  .product-step-workflow .workflow-caption p,
+  .mailstorm-tab span,
+  .mailstorm-panel,
+  .paynest-step-card {
+    transition: none;
+  }
+}
+
+/* ─── Tablet & Mobile ───────────────────────────────────────── */
+@media (max-width: 55rem) {
+  .product-spread,
+  .product-spread--reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-spread--reverse .product-media-col,
+  .product-spread--reverse .product-details-col {
+    order: 0;
+  }
+
+  .product-story-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 30rem) {
+  .products-opening {
+    padding-top: 5.35rem;
+  }
+
+  .mailstorm-tab-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-story-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-demo-btn,
+  .product-secondary-link {
+    max-width: 100%;
+  }
+
+  .paynest-step-detail {
+    padding-left: 0;
+  }
+}

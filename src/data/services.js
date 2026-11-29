@@ -7,11 +7,68 @@
  * Icon names reference Lucide React icon components.
  */
 
+import { serviceNames } from './offeringNames.js'
+
 export const services = [
+  {
+    id: 'enterprise-software',
+    slug: 'enterprise-software',
+    name: serviceNames['enterprise-software'],
+    shortDescription:
+      'We build software around a company\u2019s internal operations, people and approval process.',
+    longDescription:
+      'When a request moves between spreadsheets, messages and approvals, it\u2019s easy to lose track. We build internal software that keeps the record, the next step and the person responsible together.',
+    icon: 'Building2',
+    benefits: [
+      'One system for the work your team shares',
+      'Role-based approvals matched to your structure',
+      'Reporting dashboards built from live operational data',
+      'Integration with ERP, CRM, and accounting tools',
+      'Audit trails and compliance-ready access control',
+      'Scales smoothly as teams and departments grow',
+    ],
+    features: [
+      { title: 'Internal Operations Portals', description: 'Central workspaces where teams track requests, ownership and progress.' },
+      { title: 'Role-Based Approvals', description: 'Approval chains, task routing and clear handoffs across departments.' },
+      { title: 'Reporting Dashboards', description: 'Live operational visibility, scheduled exports and executive summaries.' },
+      { title: 'System Integration', description: 'Clean connections with accounting, ERP, CRM and existing tools.' },
+    ],
+    techStack: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+    process: [
+      { title: 'Discovery', description: 'We study your internal operations, people and approval process.' },
+      { title: 'Blueprint', description: 'System architecture, data models, integration mapping and permissions.' },
+      { title: 'Implementation', description: 'Modular development with phased rollout and user acceptance testing.' },
+      { title: 'Handover', description: 'Data migration, team training and post-launch support.' },
+    ],
+    deliverables: [
+      'Production-ready internal software with admin controls',
+      'Database schema and data migration scripts',
+      'Integration adapters and API documentation',
+      'Team training and operating notes',
+      'Post-launch support and maintenance plan',
+    ],
+    faq: [
+      { question: 'Can you integrate with our legacy systems?', answer: 'Yes. We build clean integration layers that connect new internal portals with existing ERP, CRM and accounting software.' },
+      { question: 'How do you handle data migration?', answer: 'We follow a structured migration process: audit, cleansing, test migration, validation and final cutover.' },
+      { question: 'What about role permissions and compliance?', answer: 'We build role-based access control and activity logging into the core architecture from day one.' },
+    ],
+    relatedServices: ['web-applications', 'business-automation', 'cloud-solutions'],
+    cta: {
+      title: 'One system for the work your team shares.',
+      description: 'Tell us about your internal workflow and we will help you structure it.',
+      buttonLabel: 'Discuss custom software',
+      buttonHref: '/contact?intent=consultation&service=enterprise-software',
+    },
+    seo: {
+      title: 'Custom Software Development',
+      description: 'Custom software built around your company\u2019s internal operations, people and approval process.',
+      keywords: ['custom software development', 'internal operations portal', 'enterprise software', 'custom tools'],
+    },
+  },
   {
     id: 'web-applications',
     slug: 'web-applications',
-    name: 'Web Applications',
+    name: serviceNames['web-applications'],
     shortDescription:
       'Scalable, performant web applications built with modern frameworks and enterprise-grade architecture.',
     longDescription:
@@ -67,7 +124,7 @@ export const services = [
   {
     id: 'mobile-development',
     slug: 'mobile-development',
-    name: 'Mobile Development',
+    name: serviceNames['mobile-development'],
     shortDescription:
       'Native and cross-platform mobile applications that deliver exceptional user experiences.',
     longDescription:
@@ -121,65 +178,9 @@ export const services = [
     },
   },
   {
-    id: 'enterprise-software',
-    slug: 'enterprise-software',
-    name: 'Enterprise Software',
-    shortDescription:
-      'Mission-critical software systems designed for operational complexity and organisational scale.',
-    longDescription:
-      'We build the software that runs your business — ERP modules, CRM platforms, inventory management, HR systems, and custom internal tools. These are systems designed for hundreds of concurrent users, complex permission models, audit trails, and regulatory compliance.',
-    icon: 'Building2',
-    benefits: [
-      'Handles complex multi-department workflows',
-      'Role-based access control and audit logging',
-      'Integration with ERP, CRM, and legacy systems',
-      'Built for regulatory compliance (GDPR, HIPAA, SOC 2)',
-      'Scales from 10 to 10,000 concurrent users',
-      'Comprehensive reporting and business intelligence',
-    ],
-    features: [
-      { title: 'Workflow Automation', description: 'Automated approval chains, task routing, and SLA enforcement across departments.' },
-      { title: 'Audit Trails', description: 'Complete activity logging with tamper-evident records for compliance and accountability.' },
-      { title: 'Custom Reporting', description: 'Drag-and-drop report builders, scheduled exports, and executive dashboards.' },
-      { title: 'System Integration', description: 'Connectors for SAP, Salesforce, QuickBooks, and custom legacy systems.' },
-    ],
-    techStack: ['Java', 'Spring Boot', 'Node.js', 'PostgreSQL', 'Redis', 'Docker', 'Kubernetes'],
-    process: [
-      { title: 'Audit', description: 'We analyse existing workflows, pain points, and data structures.' },
-      { title: 'Blueprint', description: 'System architecture, data models, integration mapping, and security design.' },
-      { title: 'Implementation', description: 'Modular development with phased rollout and user acceptance testing.' },
-      { title: 'Migration', description: 'Data migration, user training, and parallel-run validation.' },
-    ],
-    deliverables: [
-      'Enterprise application with admin console',
-      'Database schema and migration scripts',
-      'Integration adapters and middleware',
-      'User training documentation',
-      'Security audit report',
-      'SLA-backed maintenance contract',
-    ],
-    faq: [
-      { question: 'Can you integrate with our legacy systems?', answer: 'Yes. We have extensive experience building adapters for legacy ERP, CRM, and accounting systems. We design clean integration layers that isolate your new system from legacy dependencies.' },
-      { question: 'How do you handle data migration?', answer: 'We follow a structured migration process: data audit, cleansing, transformation, test migration, validation, and final cutover. We run parallel systems until stakeholders approve the new environment.' },
-      { question: 'What about compliance requirements?', answer: 'We design for compliance from day one. Whether you need GDPR, HIPAA, or SOC 2, we implement the necessary controls, logging, and documentation as part of the core architecture.' },
-    ],
-    relatedServices: ['cloud-solutions', 'business-automation', 'web-applications'],
-    cta: {
-      title: 'Modernise your enterprise operations.',
-      description: 'Let us build the system that scales with your organisation.',
-      buttonLabel: 'Schedule a Consultation',
-      buttonHref: '/contact?service=enterprise-software',
-    },
-    seo: {
-      title: 'Enterprise Software Development',
-      description: 'Custom enterprise software for complex workflows, compliance, and scale. ERP, CRM, and internal tools built to your specifications.',
-      keywords: ['enterprise software', 'custom ERP', 'business software', 'enterprise development'],
-    },
-  },
-  {
     id: 'cloud-solutions',
     slug: 'cloud-solutions',
-    name: 'Cloud Solutions',
+    name: serviceNames['cloud-solutions'],
     shortDescription:
       'Cloud infrastructure, migration, and managed services that reduce cost and increase reliability.',
     longDescription:
@@ -235,7 +236,7 @@ export const services = [
   {
     id: 'business-automation',
     slug: 'business-automation',
-    name: 'Business Automation',
+    name: serviceNames['business-automation'],
     shortDescription:
       'Eliminate manual processes and operational bottlenecks with intelligent automation solutions.',
     longDescription:
@@ -291,7 +292,7 @@ export const services = [
   {
     id: 'digital-transformation',
     slug: 'digital-transformation',
-    name: 'Digital Transformation',
+    name: serviceNames['digital-transformation'],
     shortDescription:
       'Strategic technology adoption that modernises operations, culture, and customer experience.',
     longDescription:
@@ -342,6 +343,57 @@ export const services = [
       title: 'Digital Transformation Services',
       description: 'Strategic digital transformation consulting and implementation. Modernise operations, culture, and customer experience for sustained advantage.',
       keywords: ['digital transformation', 'enterprise modernisation', 'digital strategy', 'technology consulting'],
+    },
+  },
+  {
+    id: 'digital-marketing',
+    slug: 'digital-marketing',
+    name: serviceNames['digital-marketing'],
+    shortDescription:
+      'We help businesses connect campaigns, landing pages and enquiry tracking.',
+    longDescription:
+      'Give each campaign a focused destination and track the actions visitors take, so your team can see which messages bring relevant enquiries.',
+    icon: 'Megaphone',
+    benefits: [
+      'Campaign landing pages built to convert',
+      'Conversion tracking across channels',
+      'Campaign reporting and attribution',
+      'Integration with your enquiry workflow',
+    ],
+    features: [
+      { title: 'Campaign Landing Pages', description: 'Focused pages built to match each campaign\u2019s message and audience.' },
+      { title: 'Conversion Tracking', description: 'Follow visitor actions from ad click to form submission.' },
+      { title: 'Campaign Reporting', description: 'Clear reports that show which campaigns bring relevant enquiries.' },
+      { title: 'Multi-Channel Attribution', description: 'Understand which combination of channels drives results.' },
+    ],
+    techStack: ['React', 'Next.js', 'Google Analytics', 'Google Tag Manager', 'Meta Ads'],
+    process: [
+      { title: 'Audit', description: 'Review existing campaigns, landing pages and tracking setup.' },
+      { title: 'Strategy', description: 'Define campaign goals, audiences and measurement plan.' },
+      { title: 'Build', description: 'Create landing pages, tracking events and reporting dashboards.' },
+      { title: 'Optimise', description: 'Test, refine and report on campaign performance.' },
+    ],
+    deliverables: [
+      'Campaign landing pages',
+      'Tracking and analytics setup',
+      'Campaign performance reports',
+      'Optimisation recommendations',
+    ],
+    faq: [
+      { question: 'Do you run ad campaigns?', answer: 'We build the pages, tracking and reporting. We can manage campaigns or work alongside your existing marketing team or agency.' },
+      { question: 'Which platforms do you support?', answer: 'Google Ads, Meta (Facebook/Instagram), LinkedIn, and email campaigns. We also integrate with CRM and lead management tools.' },
+    ],
+    relatedServices: ['web-applications', 'business-automation'],
+    cta: {
+      title: 'Connect your campaigns to real enquiries.',
+      description: 'Let us build landing pages and tracking that show which messages work.',
+      buttonLabel: 'Discuss Digital Marketing',
+      buttonHref: '/contact?service=digital-marketing',
+    },
+    seo: {
+      title: 'Digital Marketing Services',
+      description: 'Campaign landing pages, conversion tracking and reporting. Connect your marketing to real business enquiries.',
+      keywords: ['digital marketing', 'campaign landing pages', 'conversion tracking', 'marketing analytics'],
     },
   },
 ]

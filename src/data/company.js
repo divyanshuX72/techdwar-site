@@ -22,7 +22,7 @@ export const company = {
     'To be the technology partner of choice for enterprises building their digital future — trusted for craft, clarity, and commitment.',
 
   // ─── Company Details ───────────────────────────────────────
-  founded: 2018,
+  founded: 2026,
   industry: 'Software Development & Digital Transformation',
   employees: '50–100',
   website: 'https://techdwar.com',
@@ -30,21 +30,25 @@ export const company = {
   // ─── Contact ───────────────────────────────────────────────
   contact: {
     general: {
-      email: 'hello@techdwar.com',
-      phone: '+91 98765 43210',
+      email: 'info@techdwar.com',
+      phone: '+91 84838 07255',
+      whatsapp: '+91 93731 54925',
+      mapUrl: 'https://maps.app.goo.gl/Ze4JzR4rWZKA8h436',
+      mapEmbedUrl: 'https://maps.google.com/maps?cid=14694122993424975105&output=embed',
+      rating: '5.0',
     },
     sales: {
-      email: 'sales@techdwar.com',
-      phone: '+91 98765 43211',
+      email: 'info@techdwar.com',
+      phone: '+91 84838 07255',
     },
     careers: {
-      email: 'careers@techdwar.com',
+      email: 'info@techdwar.com',
     },
     support: {
-      email: 'support@techdwar.com',
+      email: 'info@techdwar.com',
     },
     press: {
-      email: 'press@techdwar.com',
+      email: 'info@techdwar.com',
     },
   },
 
@@ -52,14 +56,13 @@ export const company = {
   offices: [
     {
       id: 'hq',
-      label: 'Headquarters',
-      address: 'Jhansi, Uttar Pradesh, India',
-      street: 'Civil Lines',
-      city: 'Jhansi',
-      state: 'Uttar Pradesh',
-      zip: '284001',
+      label: 'Office',
+      address: 'Vasai East, Maharashtra, India',
+      city: 'Vasai East',
+      state: 'Maharashtra',
       country: 'India',
       timezone: 'Asia/Kolkata',
+      mapUrl: 'https://maps.app.goo.gl/Ze4JzR4rWZKA8h436',
       isPrimary: true,
     },
   ],
@@ -74,8 +77,7 @@ export const company = {
 
   // ─── Legal ─────────────────────────────────────────────────
   legal: {
-    entityName: 'TechDwar Technologies Private Limited',
-    registrationType: 'Private Limited Company',
+    entityName: 'TechDwar',
     registrationCountry: 'India',
     gst: null, // Add when available
     cin: null, // Add when available

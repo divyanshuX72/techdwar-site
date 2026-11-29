@@ -9,16 +9,14 @@ export const SITE = {
   description:
     'Enterprise software development, cloud solutions, and digital transformation for businesses that demand precision and scale.',
   url: 'https://techdwar.com',
-  email: 'hello@techdwar.com',
-  phone: '+1 (555) 000-0000',
+  email: 'info@techdwar.com',
+  phone: '+91 84838 07255',
   address: {
-    street: '100 Enterprise Boulevard',
-    city: 'San Francisco',
-    state: 'CA',
-    zip: '94105',
-    country: 'United States',
+    city: 'Vasai East',
+    state: 'Maharashtra',
+    country: 'India',
   },
-  founded: 2018,
+  founded: 2026,
 }
 
 export const SEO_DEFAULTS = {

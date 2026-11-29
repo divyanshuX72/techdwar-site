@@ -205,7 +205,8 @@ function FeaturedProduct({ product }) {
             </Button>
             <Button
               as={Link}
-              to="/contact"
+              to={`/contact?intent=demo&product=${product.slug}`}
+              state={{ source: '/' }}
               variant="outline"
               size="lg"
             >

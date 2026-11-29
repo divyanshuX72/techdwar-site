@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useId, useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/utils/cn'
 import { collapseVariants } from '@/animations/presets'
@@ -17,6 +17,8 @@ export default function FAQAccordion({
   ...props
 }) {
   const [openItems, setOpenItems] = useState(new Set())
+  const group = useId()
+  const reduced = useReducedMotion()
 
   const toggle = (index) => {
     setOpenItems((prev) => {
@@ -38,12 +40,14 @@ export default function FAQAccordion({
         return (
           <div key={index} className="py-6">
             <button
+              type="button"
               onClick={() => toggle(index)}
               className={cn(
                 'flex items-center justify-between w-full text-left',
                 'group cursor-pointer'
               )}
               aria-expanded={isOpen}
+              aria-controls={isOpen ? `${group}-${index}` : undefined}
             >
               <span
                 className={cn(
@@ -57,7 +61,7 @@ export default function FAQAccordion({
 
               <motion.span
                 animate={{ rotate: isOpen ? 180 : 0 }}
-                transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
+                transition={{ duration: reduced ? 0 : 0.25 }}
                 className="shrink-0 text-[var(--muted)]"
               >
                 <ChevronDown className="h-5 w-5" strokeWidth={1.5} />
@@ -67,8 +71,9 @@ export default function FAQAccordion({
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
-                  variants={collapseVariants}
-                  initial="collapsed"
+                  id={`${group}-${index}`}
+                  variants={reduced ? {} : collapseVariants}
+                  initial={reduced ? false : 'collapsed'}
                   animate="expanded"
                   exit="collapsed"
                   className="overflow-hidden"

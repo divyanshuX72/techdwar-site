@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Eagle Coy Adventures logo">
+  <defs>
+    <linearGradient id="eagle-coy-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7A18" />
+      <stop offset="100%" stop-color="#FF5500" />
+    </linearGradient>
+  </defs>
+  <circle cx="24" cy="24" r="22" fill="url(#eagle-coy-grad)" />
+  <path
+    d="M32.4 15.6L27.4 27.4L15.6 32.4L20.6 20.6L32.4 15.6ZM24 21.8A2.2 2.2 0 1 0 24 26.2A2.2 2.2 0 1 0 24 21.8Z"
+    fill="#0E1418"
+    fill-rule="evenodd"
+  />
+</svg>

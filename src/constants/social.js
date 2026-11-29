@@ -6,7 +6,7 @@
 export const SOCIAL_LINKS = [
   {
     label: 'LinkedIn',
-    href: 'https://linkedin.com/company/techdwar',
+    href: 'https://www.linkedin.com/company/techdwar-technologies/',
     icon: 'Linkedin',
   },
   {
@@ -21,7 +21,7 @@ export const SOCIAL_LINKS = [
   },
   {
     label: 'Instagram',
-    href: 'https://instagram.com/techdwar',
+    href: 'https://www.instagram.com/techdwar.world/',
     icon: 'Instagram',
   },
 ]

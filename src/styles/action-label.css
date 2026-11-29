@@ -1,0 +1,115 @@
+.action-label {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: middle;
+}
+
+.action-label-track {
+  position: relative;
+  display: block;
+}
+
+.action-label-copy {
+  position: absolute;
+  inset: 100% 0 auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The clipped copy reveals its text and background together as the fill passes. */
+:is(a, button):has(> .sweep-label) {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  border-radius: 2rem;
+  max-width: 100%;
+  text-decoration: none;
+}
+.sweep-label {
+  --sweep-ink: var(--bg-primary);
+  --sweep-paper: var(--heading);
+  --sweep-closed: inset(0 100% 0 0);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: 1 1 auto;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--sweep-paper);
+  color: var(--sweep-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--heading) 25%, transparent);
+}
+.sweep-label[data-edge="right"] { --sweep-closed: inset(0 0 0 100%); }
+.sweep-label[data-edge="top"] { --sweep-closed: inset(0 0 100% 0); }
+.sweep-label[data-edge="bottom"] { --sweep-closed: inset(100% 0 0 0); }
+.sweep-label[data-tone="solid"] {
+  --sweep-paper: var(--heading);
+  --sweep-ink: var(--bg-primary);
+}
+.sweep-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .52rem 1.05rem .52rem .62rem;
+  line-height: 1.3;
+}
+.sweep-arrow {
+  display: grid;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sweep-ink);
+  color: var(--sweep-paper);
+}
+.sweep-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sweep-ink);
+  color: var(--sweep-paper);
+  clip-path: var(--sweep-closed);
+  pointer-events: none;
+  user-select: none;
+}
+.sweep-fill .sweep-arrow {
+  background: var(--sweep-paper);
+  color: var(--sweep-ink);
+}
+:is(a, button):not(:disabled):is(:focus-visible, :active) > .sweep-label .sweep-arrow { transform: scale(1.14); }
+:is(a, button):not(:disabled):is(:focus-visible, :active) > .sweep-label .sweep-fill {
+  clip-path: inset(0);
+}
+.sweep-label[data-pressed="true"] .sweep-fill { clip-path: inset(0); }
+.sweep-label[data-pressed="true"] .sweep-arrow { transform: scale(1.14); }
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):not(:disabled):hover > .sweep-label .sweep-fill { clip-path: inset(0); }
+  :is(a, button):not(:disabled):hover > .sweep-label .sweep-arrow { transform: scale(1.14); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sweep-fill { transition: clip-path 420ms cubic-bezier(.22,.8,.2,1); }
+  .sweep-arrow { transition: transform 240ms ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button):not(:disabled):hover > .sweep-label .sweep-fill {
+      animation: sweep-enter 420ms cubic-bezier(.22,.8,.2,1);
+    }
+  }
+  @keyframes sweep-enter { from { clip-path: var(--sweep-closed); } to { clip-path: inset(0); } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action-label-track {
+    transition: transform 270ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  :is(a, button):not(:disabled):is(:active, :focus-visible) .action-label-track {
+    transform: translateY(-100%);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button):not(:disabled):hover .action-label-track {
+      transform: translateY(-100%);
+    }
+  }
+}

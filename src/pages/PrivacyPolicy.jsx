@@ -5,10 +5,10 @@ import Paragraph from '@/components/ui/Paragraph'
 
 export default function PrivacyPolicy() {
   return (
-    <PageWrapper title="PrivacyPolicy">
+    <PageWrapper title="Privacy Policy" initial={false}>
       <SectionContainer className="pt-32 pb-20">
-        <Heading level={1} size="display" className="mb-6">PrivacyPolicy</Heading>
-        <Paragraph size="lg" color="muted">This is the PrivacyPolicy page stub.</Paragraph>
+        <Heading level={1} size="display" className="mb-6">Privacy Policy</Heading>
+        <Paragraph size="lg" color="muted">For questions about privacy and your information, contact us at <a href="mailto:info@techdwar.com">info@techdwar.com</a>.</Paragraph>
       </SectionContainer>
     </PageWrapper>
   )
