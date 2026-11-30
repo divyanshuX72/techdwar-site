@@ -5,6 +5,7 @@ import PageWrapper from '@/components/layout/PageWrapper'
 import RevealHeading from '@/components/ui/RevealHeading'
 import ActionLabel from '@/components/ui/ActionLabel'
 import ImageWrapper from '@/components/ui/ImageWrapper'
+import { useColorRevealItem } from '@/hooks/useTouchColorReveal'
 import { NAV_CTA } from '@/constants/navigation'
 import { company } from '@/data/company'
 import { getPageMeta } from '@/data/metadata'
@@ -55,26 +56,87 @@ function EmptyFrame({ label, tone, portrait = false }) {
   )
 }
 
+function GalleryFrame({ label, src, width, height, copy, loading }) {
+  const { isActive, isReset, interactionProps } = useColorRevealItem(src, { enabled: true })
+  const img = (
+    <img
+      className="about-gallery-photo"
+      src={src}
+      alt={copy === 0 ? label : ''}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding="async"
+      draggable={false}
+    />
+  )
+
+  if (copy === 0) {
+    return (
+      <button
+        type="button"
+        className="editorial-photo about-gallery-frame"
+        aria-label={`${label}, toggle colour`}
+        aria-pressed={isActive}
+        data-color-active={isActive ? 'true' : undefined}
+        data-color-reset={isReset ? 'true' : undefined}
+        {...interactionProps}
+      >
+        {img}
+      </button>
+    )
+  }
+
+  return (
+    <div
+      className="editorial-photo about-gallery-frame"
+      data-color-active={isActive ? 'true' : undefined}
+      {...interactionProps}
+    >
+      {img}
+    </div>
+  )
+}
+
 function MovingGallery({ journey = false }) {
   const [paused, setPaused] = useState(false)
+  const windowRef = useRef(null)
   const columns = journey ? journeyColumns : heroColumns
   const name = journey ? 'Company journey' : 'Team'
   const galleryId = journey ? 'journey-gallery' : 'studio-gallery'
   const ControlIcon = paused ? Play : Pause
+
+  function handleWindowBlur(event) {
+    if (windowRef.current && !windowRef.current.contains(event.relatedTarget)) {
+      windowRef.current.querySelectorAll('.about-column').forEach((column) => {
+        column.scrollTop = 0
+      })
+    }
+  }
+
   return (
     <figure className={`about-gallery ${journey ? 'about-grid-gallery' : 'about-hero-gallery'}`} data-paused={paused}>
-      <div id={galleryId} className="about-gallery-window" role="group" tabIndex={0} aria-label={`${name} photos`}>
+      <div
+        ref={windowRef}
+        id={galleryId}
+        className="about-gallery-window"
+        role="group"
+        aria-label={`${name} photos`}
+        onBlur={handleWindowBlur}
+      >
         {columns.map((frames, column) => (
           <div key={column} className="about-column">
             <div className="about-track">
               {/* Equal groups, including their trailing gap, meet at the loop boundary. */}
               {[0, 1].map(copy => (
                 <div className="about-strip" key={copy} aria-hidden={copy === 1 || undefined}>
-                  {frames.map(({ label, src, width, height }) => (
-                    <div key={src} className="editorial-photo about-gallery-frame">
-                      <img className="about-gallery-photo" src={src} alt={copy === 0 ? label : ''}
-                        width={width} height={height} loading={journey ? 'lazy' : 'eager'} decoding="async" />
-                    </div>
+                  {frames.map((frame) => (
+                    <GalleryFrame
+                      key={frame.src}
+                      {...frame}
+                      copy={copy}
+                      loading={journey ? 'lazy' : 'eager'}
+                    />
                   ))}
                 </div>
               ))}
@@ -99,14 +161,14 @@ function Founders() {
       <div className="about-inner about-leadership">
         <header className="about-leadership-heading">
           <p className="about-label">Leadership</p>
-          <RevealHeading as="h2" id="team">Meet the Founders</RevealHeading>
+          <RevealHeading as="h2" id="team" variant="wave">Meet the Founders</RevealHeading>
         </header>
         <div className="about-founders">
           {founders.map(({ id, name, role, tagline, portrait, linkedin }, index) => (
             <article key={id} className="about-founder" data-photo-card="" aria-labelledby={id}>
               <div className="about-portrait">
                 {portrait
-                  ? <ImageWrapper src={portrait} alt={name} interactive className="about-founder-image" />
+                  ? <ImageWrapper src={portrait} alt={name} interactive touchColorReveal interactiveLabel={`${name}, founder portrait, toggle colour`} className="about-founder-image" />
                   : <EmptyFrame label={name} tone={index === 0 ? 'slate' : 'stone'} portrait />}
               </div>
               <div className="about-founder-details">
@@ -163,7 +225,7 @@ export default function About() {
       <section className="about-hero about-inner" aria-labelledby="about-title">
         <div className="about-hero-copy">
           <p className="about-label">About TechDwar</p>
-          <RevealHeading id="about-title" lines={['Software for the way', <em key="work">you actually work.</em>]} />
+          <RevealHeading id="about-title" variant="wave" immediate lines={['Software for the way', <em key="work">you actually work.</em>]} />
           <p className="about-intro" id="culture">
             We’re TechDwar. We get to know your team, find the tasks worth automating,
             and build custom software, websites and mobile apps around what your business needs.
@@ -175,7 +237,7 @@ export default function About() {
       <section className="about-journey about-inner" aria-labelledby="journey-title">
         <div className="about-journey-copy">
           <p className="about-label">Our journey</p>
-          <RevealHeading as="h2" id="journey-title">Our story starts <em>in Vasai.</em></RevealHeading>
+          <RevealHeading as="h2" id="journey-title" variant="wave">Our story starts <em>in Vasai.</em></RevealHeading>
           <p className="about-story">
             {company.name} began in April 2026 in {office.address}. We’re a micro enterprise
             with a simple standard for our work. It should feel easy for your customers to use

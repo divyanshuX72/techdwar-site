@@ -266,3 +266,42 @@ export const counterVariants = {
     transition: { duration: 0.6, ease: easing.outQuart },
   },
 }
+
+/* ─── Wave Heading Reveal ──────────────────────────────────── */
+export const WAVE_SETTLE_DELAY_MS = 120
+export const WAVE_CHAR_GLOW_DURATION_MS = 420
+
+export const waveCharVariants = {
+  hidden: {
+    opacity: 0,
+    y: '0.44em',
+    rotate: 1.4,
+  },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    transition: {
+      y: { duration: 0.4, delay, ease: easing.outExpo },
+      rotate: { duration: 0.4, delay, ease: easing.outExpo },
+      opacity: { duration: 0.275, delay, ease: easing.outQuart },
+    },
+  }),
+}
+
+export function getWaveCharDelay({
+  charIndex,
+  wordIndex,
+  totalChars,
+  baseDelay = 0.025,
+}) {
+  const charStep = Math.min(0.01375, 0.325 / Math.max(totalChars - 1, 1))
+  const wordLead = 0.01125
+  return baseDelay + charIndex * charStep + wordIndex * wordLead
+}
+
+export function getWaveGlowDelayMs({ charIndex, totalChars }) {
+  const spreadMs = Math.min(810, Math.max(totalChars - 1, 0) * 51)
+  const stepMs = totalChars > 1 ? spreadMs / (totalChars - 1) : 0
+  return Math.round(charIndex * stepMs)
+}

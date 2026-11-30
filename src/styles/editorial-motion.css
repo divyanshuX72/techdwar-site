@@ -5,6 +5,57 @@
   margin-bottom: -.12em;
 }
 
+.heading-wave-visual,
+.heading-wave-line {
+  display: block;
+}
+
+.heading-wave-word-slot,
+.heading-wave-em-wrap {
+  display: inline;
+}
+
+.heading-wave-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.heading-wave-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.heading-wave-char[data-wave-active="true"] {
+  --wave-peak-color: #ffffff;
+  --wave-peak-shadow: 0 0 10px rgba(255, 255, 255, 0.38);
+  animation: heading-brightness-wave 1950ms ease-in-out var(--wave-delay, 0ms) infinite both;
+}
+
+em .heading-wave-char[data-wave-active="true"] {
+  --wave-peak-color: #ffffff;
+  --wave-peak-shadow: 0 0 10px rgba(210, 235, 255, 0.38);
+}
+
+.light .heading-wave-char[data-wave-active="true"] {
+  --wave-peak-color: #0f172a;
+  --wave-peak-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+}
+
+.light em .heading-wave-char[data-wave-active="true"] {
+  --wave-peak-color: #1e293b;
+  --wave-peak-shadow: 0 0 6px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes heading-brightness-wave {
+  0%, 34%, 100% {
+    text-shadow: 0 0 0 transparent;
+  }
+  17% {
+    color: var(--wave-peak-color);
+    text-shadow: var(--wave-peak-shadow);
+  }
+}
+
 .editorial-photo {
   position: relative;
   aspect-ratio: 1.85;
@@ -48,10 +99,30 @@
   will-change: transform, opacity;
 }
 
+/* ─── Editorial Photo Colour & Zoom Interaction ─────────────── */
+
+.about-page .editorial-photo,
+.editorial-photo:is(button, [role="button"]) {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.about-page .editorial-photo img,
+.editorial-photo:is(button, [role="button"]) img {
+  -webkit-user-drag: none;
+}
+
+/* Desktop hover & focus across editorial photos (other pages stay colourful on mobile) */
 @media (hover: hover) and (pointer: fine) {
-  .editorial-photo img { filter: grayscale(1); }
+  .editorial-photo img {
+    filter: grayscale(1);
+  }
+
   .editorial-photo:hover img,
-  [data-photo-card]:is(:hover, :focus-visible, :has(:focus-visible)) .editorial-photo img {
+  [data-photo-card]:hover .editorial-photo img,
+  .editorial-photo:focus-visible:not([data-color-reset="true"]) img,
+  [data-photo-card]:is(:focus-visible, :has(:focus-visible)) .editorial-photo:not([data-color-reset="true"]) img {
     filter: grayscale(0);
   }
 }
@@ -60,16 +131,63 @@
   .editorial-photo img {
     transition: filter 360ms ease-out, transform 520ms var(--ease-out-quart), opacity 240ms ease-out;
   }
+
   .editorial-photo:hover img,
-  [data-photo-card]:is(:hover, :focus-visible, :has(:focus-visible)) .editorial-photo img {
+  [data-photo-card]:hover .editorial-photo img,
+  .editorial-photo:focus-visible:not([data-color-reset="true"]) img,
+  [data-photo-card]:is(:focus-visible, :has(:focus-visible)) .editorial-photo:not([data-color-reset="true"]) img {
     transform: scale(var(--editorial-hover-scale, 1.025));
   }
 }
 
+/* About page: black-and-white by default on mobile/touch as well; tap or focus reveals colour */
+.about-page .editorial-photo img {
+  filter: grayscale(1);
+}
+
+.about-page .editorial-photo[data-color-active="true"] img,
+.about-page [data-photo-card]:has(.editorial-photo[data-color-active="true"]) .editorial-photo img,
+.about-page .editorial-photo:focus-visible:not([data-color-reset="true"]) img,
+.about-page [data-photo-card]:is(:focus-visible, :has(:focus-visible)) .editorial-photo:not([data-color-reset="true"]) img {
+  filter: grayscale(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-page .editorial-photo img {
+    transition: filter 360ms ease-out, transform 520ms var(--ease-out-quart), opacity 240ms ease-out;
+  }
+
+  .about-page .editorial-photo[data-color-active="true"] img,
+  .about-page [data-photo-card]:has(.editorial-photo[data-color-active="true"]) .editorial-photo img,
+  .about-page .editorial-photo:focus-visible:not([data-color-reset="true"]) img,
+  .about-page [data-photo-card]:is(:focus-visible, :has(:focus-visible)) .editorial-photo:not([data-color-reset="true"]) img {
+    transform: scale(var(--editorial-hover-scale, 1.025));
+  }
+}
+
+/* Visible unclipped inset focus indicator inside rounded overflow-hidden frames */
+.editorial-photo:is(button, [role="button"]):focus-visible {
+  outline: none;
+}
+
+.editorial-photo:is(button, [role="button"]):focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 2px solid var(--heading, #F8FAFC);
+  box-shadow: 0 0 0 2px var(--bg-primary, #0A0D14);
+}
+
+/* ─── Global reduced-motion overrides ────────────────────── */
+
 @media (prefers-reduced-motion: reduce) {
   .heading-line { transform: none !important; }
+  .heading-wave-char { animation: none !important; transform: none !important; }
   .editorial-photo { clip-path: none !important; transform: none !important; }
-  .editorial-photo img { transition: none; }
+  .editorial-photo img { transition: none; transform: none !important; }
   .mosaic-photo-inner { transform: none !important; }
   .mosaic-grid { display: none !important; }
 }

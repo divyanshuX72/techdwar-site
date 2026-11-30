@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '@/utils/cn'
+import { useColorRevealItem } from '@/hooks/useTouchColorReveal'
 import {
   MOSAIC_DELAYS,
   imageRevealVariants,
@@ -46,6 +47,8 @@ export default function ImageWrapper({
   revealStyle = 'clip',
   mosaicDirection = 'diagonal',
   interactive = false,
+  touchColorReveal = false,
+  interactiveLabel,
   loading = 'lazy',
   fetchPriority,
   className,
@@ -54,14 +57,25 @@ export default function ImageWrapper({
 }) {
   const [hydrated, setHydrated] = useState(false)
   const [mosaicSettled, setMosaicSettled] = useState(false)
+  const [insideInteractiveParent, setInsideInteractiveParent] = useState(false)
+  const wrapperRef = useRef(null)
+  const generatedId = useId()
 
   useEffect(() => {
     setHydrated(true)
   }, [])
 
+  useLayoutEffect(() => {
+    setInsideInteractiveParent(Boolean(wrapperRef.current?.closest('a, button')))
+  }, [])
+
   const reduced = useReducedMotion()
   const useMosaic = reveal && revealStyle === 'mosaic' && hydrated && !reduced
   const useClip = reveal && revealStyle === 'clip' && !reduced
+  const canToggle = interactive && touchColorReveal && !insideInteractiveParent
+  const { isActive, isReset, interactionProps } = useColorRevealItem(generatedId, {
+    enabled: canToggle,
+  })
 
   const delays = MOSAIC_DELAYS[mosaicDirection] || MOSAIC_DELAYS.diagonal
   const lastTileIndex = delays.indexOf(Math.max(...delays))
@@ -88,12 +102,25 @@ export default function ImageWrapper({
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"
+      draggable={canToggle ? false : undefined}
       className={cn('w-full h-full object-cover opacity-100', imgClassName)}
     />
   )
 
+  const a11yProps = canToggle
+    ? {
+        role: 'button',
+        tabIndex: 0,
+        'aria-pressed': isActive,
+        'aria-label': interactiveLabel || (alt ? `${alt}, toggle colour` : 'Photograph, toggle colour'),
+        'data-color-active': isActive ? 'true' : undefined,
+        'data-color-reset': isReset ? 'true' : undefined,
+      }
+    : {}
+
   return (
     <Wrapper
+      ref={wrapperRef}
       className={cn(
         'overflow-hidden',
         interactive && 'editorial-photo',
@@ -103,6 +130,8 @@ export default function ImageWrapper({
         className
       )}
       {...wrapperProps}
+      {...a11yProps}
+      {...interactionProps}
       {...props}
     >
       {useMosaic ? (
