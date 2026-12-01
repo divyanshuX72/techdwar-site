@@ -1,20 +1,33 @@
-Fix direct URL loading and refresh for every TechDwar page deployed on Vercel. Currently /services works through site
-navigation but refreshing it shows Vercel’s 404: NOT_FOUND. Inspect the existing React/Vite routing and vercel.json. Add
-the correct SPA fallback so a direct visit or refresh loads index.html, then the client router displays the requested
-page. Preserve any existing API routes, redirects, headers, and configuration. Test /services, /products, /about,
-/contact, and all other existing routes by opening each URL directly and refreshing it. Keep the app’s own 404 page for
-genuinely unknown routes. Run the build and deploy the fix.
+<!doctype html>
+<html lang="en">
 
-Agar project root mein vercel.json nahi hai, basic fix ye hai:
-{
-"rewrites": [
-{ "source": "/(.*)", "destination": "/index.html" }
-]
-}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="description"
+    content="TechDwar Technologies — Enterprise software development, cloud solutions, and digital transformation." />
 
-File package.json ke level par rakho, GitHub par push karo, aur Vercel ka naya deployment complete hone ke baad refresh
-test karo. Agar vercel.json pehle se hai, usko overwrite mat karna—rewrite existing configuration mein add
-karna.ocument.documentElement.classList.add(theme);
+  <title>TechDwar Technologies</title>
+
+  <link rel="icon" type="image/png" href="/brand/techdwar-bright.png" />
+  <link rel="icon" type="image/png" href="/brand/techdwar-dark.png" media="(prefers-color-scheme: dark)" />
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Blocking theme script — prevents FOUC -->
+  <script>
+    (function () {
+      var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        for (var key of ['theme', 'techdwar-theme']) {
+          var saved = localStorage.getItem(key);
+          if (saved === 'light' || saved === 'dark') { theme = saved; break; }
+        }
+      } catch (e) {}
+      document.documentElement.classList.add(theme);
 document.documentElement.dataset.theme = theme;
 document.documentElement.style.colorScheme = theme;
 })();
