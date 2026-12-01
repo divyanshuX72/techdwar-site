@@ -54,7 +54,7 @@ export const products = [
     builtFor: 'Teams running email campaigns',
     tagline: 'Import contacts, organize audiences, schedule campaigns, and track delivery status.',
     status: 'live',
-    website: null,
+    website: 'https://mailstorm.techdwar.com',
     overview:
       'MailStorm helps teams prepare and run structured email campaigns from one workflow — from importing CSV or Excel contact lists to scheduling sends and checking recipient delivery status.',
     problem:
@@ -90,7 +90,7 @@ export const products = [
     builtFor: 'HR and payroll teams',
     tagline: 'Attendance, leave deductions, statutory calculations, and payslip preparation in one payroll workflow.',
     status: 'live',
-    website: null,
+    website: 'https://paynest.techdwar.com',
     overview:
       'PayNest Pro brings employee leave records, attendance-based salary calculations, statutory deductions, payroll registers, and PDF payslip exports together for HR and payroll teams.',
     problem:
