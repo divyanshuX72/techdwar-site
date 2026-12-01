@@ -20,7 +20,7 @@ function Header({ home, desktop }) {
           <Brand />
           {desktop && <PageNavigation />}
           <div className="td-nav-actions">
-            <ThemeToggle />
+            {desktop && <ThemeToggle />}
             {!desktop && (
               <button ref={openerRef} className="td-icon td-menu-opener" type="button" aria-label="Open menu"
                 aria-expanded={mobileOpen} aria-haspopup="dialog" onClick={() => setMobileOpen(true)}>
