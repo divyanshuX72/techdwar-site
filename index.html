@@ -1,133 +1,174 @@
-<!doctype html>
-<html lang="en">
+Fix direct URL loading and refresh for every TechDwar page deployed on Vercel. Currently /services works through site
+navigation but refreshing it shows Vercel’s 404: NOT_FOUND. Inspect the existing React/Vite routing and vercel.json. Add
+the correct SPA fallback so a direct visit or refresh loads index.html, then the client router displays the requested
+page. Preserve any existing API routes, redirects, headers, and configuration. Test /services, /products, /about,
+/contact, and all other existing routes by opening each URL directly and refreshing it. Keep the app’s own 404 page for
+genuinely unknown routes. Run the build and deploy the fix.
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B1F3A" />
-  <meta name="description"
-    content="TechDwar Technologies — Enterprise software development, cloud solutions, and digital transformation." />
+Agar project root mein vercel.json nahi hai, basic fix ye hai:
+{
+"rewrites": [
+{ "source": "/(.*)", "destination": "/index.html" }
+]
+}
 
-  <title>TechDwar Technologies</title>
+File package.json ke level par rakho, GitHub par push karo, aur Vercel ka naya deployment complete hone ke baad refresh
+test karo. Agar vercel.json pehle se hai, usko overwrite mat karna—rewrite existing configuration mein add
+karna.ocument.documentElement.classList.add(theme);
+document.documentElement.dataset.theme = theme;
+document.documentElement.style.colorScheme = theme;
+})();
+</script>
+<style>
+  .startup-intro {
+    --intro-bg: #0d1016;
+    --intro-ink: #f8fafc;
+    --intro-logo: url('/brand/techdwar-dark.png');
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: var(--intro-bg);
+    pointer-events: none;
+    animation: intro-reveal 1800ms linear both;
+  }
 
-  <link rel="icon" type="image/png" href="/brand/techdwar-bright.png" />
-  <link rel="icon" type="image/png" href="/brand/techdwar-dark.png" media="(prefers-color-scheme: dark)" />
+  .light .startup-intro {
+    --intro-bg: #f8fafc;
+    --intro-ink: #0f172a;
+    --intro-logo: url('/brand/techdwar-bright.png');
+  }
 
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  .startup-content {
+    display: grid;
+    justify-items: center;
+    gap: 1.15rem;
+    animation: intro-mark-settle 1800ms linear both;
+  }
 
-  <!-- Blocking theme script — prevents FOUC -->
-  <script>
-    (function () {
-      var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      try {
-        for (var key of ['theme', 'techdwar-theme']) {
-          var value = localStorage.getItem(key);
-          if (value === 'light' || value === 'dark') { theme = value; break; }
-        }
-      } catch {}
-      document.documentElement.classList.add(theme);
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    })();
-  </script>
-  <style>
+  .startup-mark {
+    position: relative;
+    width: clamp(80px, 8vw, 112px);
+    aspect-ratio: 176 / 130;
+  }
+
+  .startup-outline,
+  .startup-fill {
+    position: absolute;
+    inset: 0;
+  }
+
+  .startup-outline {
+    opacity: .22;
+    background: var(--intro-logo) center / contain no-repeat;
+    animation: intro-outline 300ms ease-out both;
+  }
+
+  .startup-fill {
+    background: var(--intro-logo) center / contain no-repeat;
+    animation: intro-fill 720ms 100ms cubic-bezier(.24, .66, .26, 1) both;
+  }
+
+  .startup-name {
+    color: var(--intro-ink);
+    font: 600 clamp(.95rem, 1.5vw, 1.35rem)/1.3 'Inter', system-ui, sans-serif;
+    letter-spacing: clamp(.09em, .3vw, .18em);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: .6em;
+    padding: .25rem 1rem;
+  }
+
+  .startup-word {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .startup-word>span {
+    display: inline-block;
+    animation: intro-name-wave 620ms cubic-bezier(.22, .72, .22, 1) both;
+    animation-delay: calc(220ms + var(--letter) * 28ms);
+  }
+
+  @keyframes intro-outline {
+    from {
+      clip-path: inset(-3px 100% -3px -3px);
+    }
+
+    to {
+      clip-path: inset(-3px);
+    }
+  }
+
+  @keyframes intro-fill {
+    from {
+      clip-path: polygon(0 115%, 100% 100%, 100% 100%, 0 100%);
+    }
+
+    to {
+      clip-path: polygon(0 0, 100% -15%, 100% 100%, 0 100%);
+    }
+  }
+
+  @keyframes intro-name-wave {
+    0% {
+      opacity: 0;
+      transform: translateY(15px) rotate(5deg);
+    }
+
+    55% {
+      opacity: 1;
+      transform: translateY(-4px) rotate(-1deg);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) rotate(0);
+    }
+  }
+
+  @keyframes intro-mark-settle {
+    0% {
+      transform: scale(.88);
+    }
+
+    16%,
+    83.33% {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-18px) scale(1.06);
+    }
+  }
+
+  @keyframes intro-reveal {
+
+    0%,
+    83.33% {
+      clip-path: inset(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    100% {
+      clip-path: inset(0 0 100% 0);
+      opacity: .65;
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
     .startup-intro {
-      --intro-bg: #0d1016;
-      --intro-ink: #f8fafc;
-      --intro-logo: url('/brand/techdwar-dark.png');
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: grid;
-      place-items: center;
-      background: var(--intro-bg);
-      pointer-events: none;
-      animation: intro-reveal 1800ms linear both;
+      display: none;
     }
-
-    .light .startup-intro {
-      --intro-bg: #f8fafc;
-      --intro-ink: #0f172a;
-      --intro-logo: url('/brand/techdwar-bright.png');
-    }
-
-    .startup-content {
-      display: grid;
-      justify-items: center;
-      gap: 1.15rem;
-      animation: intro-mark-settle 1800ms linear both;
-    }
-
-    .startup-mark {
-      position: relative;
-      width: clamp(80px, 8vw, 112px);
-      aspect-ratio: 176 / 130;
-    }
-
-    .startup-outline, .startup-fill { position: absolute; inset: 0; }
-
-    .startup-outline {
-      opacity: .22;
-      background: var(--intro-logo) center / contain no-repeat;
-      animation: intro-outline 300ms ease-out both;
-    }
-
-    .startup-fill {
-      background: var(--intro-logo) center / contain no-repeat;
-      animation: intro-fill 720ms 100ms cubic-bezier(.24, .66, .26, 1) both;
-    }
-
-    .startup-name {
-      color: var(--intro-ink);
-      font: 600 clamp(.95rem, 1.5vw, 1.35rem)/1.3 'Inter', system-ui, sans-serif;
-      letter-spacing: clamp(.09em, .3vw, .18em);
-      text-transform: uppercase;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      column-gap: .6em;
-      padding: .25rem 1rem;
-    }
-
-    .startup-word { display: inline-flex; white-space: nowrap; }
-    .startup-word > span {
-      display: inline-block;
-      animation: intro-name-wave 620ms cubic-bezier(.22, .72, .22, 1) both;
-      animation-delay: calc(220ms + var(--letter) * 28ms);
-    }
-    @keyframes intro-outline {
-      from { clip-path: inset(-3px 100% -3px -3px); }
-      to { clip-path: inset(-3px); }
-    }
-
-    @keyframes intro-fill {
-      from { clip-path: polygon(0 115%, 100% 100%, 100% 100%, 0 100%); }
-      to { clip-path: polygon(0 0, 100% -15%, 100% 100%, 0 100%); }
-    }
-
-    @keyframes intro-name-wave {
-      0% { opacity: 0; transform: translateY(15px) rotate(5deg); }
-      55% { opacity: 1; transform: translateY(-4px) rotate(-1deg); }
-      100% { opacity: 1; transform: translateY(0) rotate(0); }
-    }
-
-    @keyframes intro-mark-settle {
-      0% { transform: scale(.88); }
-      16%, 83.33% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: translateY(-18px) scale(1.06); }
-    }
-
-    @keyframes intro-reveal {
-      0%, 83.33% { clip-path: inset(0); opacity: 1; visibility: visible; }
-      100% { clip-path: inset(0 0 100% 0); opacity: .65; visibility: hidden; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .startup-intro { display: none; }
-    }
-  </style>
+  }
+</style>
 </head>
 
 <body>
@@ -137,7 +178,15 @@
         <div class="startup-outline"></div>
         <div class="startup-fill"></div>
       </div>
-      <div class="startup-name" aria-label="TechDwar Technologies"><span class="startup-word"><span style="--letter: 0">T</span><span style="--letter: 1">e</span><span style="--letter: 2">c</span><span style="--letter: 3">h</span><span style="--letter: 4">D</span><span style="--letter: 5">w</span><span style="--letter: 6">a</span><span style="--letter: 7">r</span></span> <span class="startup-word"><span style="--letter: 8">T</span><span style="--letter: 9">e</span><span style="--letter: 10">c</span><span style="--letter: 11">h</span><span style="--letter: 12">n</span><span style="--letter: 13">o</span><span style="--letter: 14">l</span><span style="--letter: 15">o</span><span style="--letter: 16">g</span><span style="--letter: 17">i</span><span style="--letter: 18">e</span><span style="--letter: 19">s</span></span></div>
+      <div class="startup-name" aria-label="TechDwar Technologies"><span class="startup-word"><span
+            style="--letter: 0">T</span><span style="--letter: 1">e</span><span style="--letter: 2">c</span><span
+            style="--letter: 3">h</span><span style="--letter: 4">D</span><span style="--letter: 5">w</span><span
+            style="--letter: 6">a</span><span style="--letter: 7">r</span></span> <span class="startup-word"><span
+            style="--letter: 8">T</span><span style="--letter: 9">e</span><span style="--letter: 10">c</span><span
+            style="--letter: 11">h</span><span style="--letter: 12">n</span><span style="--letter: 13">o</span><span
+            style="--letter: 14">l</span><span style="--letter: 15">o</span><span style="--letter: 16">g</span><span
+            style="--letter: 17">i</span><span style="--letter: 18">e</span><span style="--letter: 19">s</span></span>
+      </div>
     </div>
   </div>
   <div id="root"></div>
