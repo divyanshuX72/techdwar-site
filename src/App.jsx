@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { HelmetProvider } from 'react-helmet-async'
+import { Analytics } from '@vercel/analytics/react'
 import { LenisProvider } from '@/animations/lenis'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import Navbar from '@/components/layout/Navbar/Navbar'
@@ -58,6 +59,7 @@ export default function App() {
 
               <Footer />
             </div>
+            <Analytics />
           </BrowserRouter>
         </HelmetProvider>
       </LenisProvider>
