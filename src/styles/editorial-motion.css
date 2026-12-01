@@ -140,9 +140,16 @@ em .heading-wave-char[data-wave-active="true"] {
   }
 }
 
-/* About page: black-and-white by default on mobile/touch as well; tap or focus reveals colour */
+/* About page: black-and-white by default on mobile/touch as well; hover, tap or focus reveals colour */
 .about-page .editorial-photo img {
   filter: grayscale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-page .editorial-photo:hover img,
+  .about-page [data-photo-card]:hover .editorial-photo img {
+    filter: grayscale(0);
+  }
 }
 
 .about-page .editorial-photo[data-color-active="true"] img,
@@ -155,6 +162,13 @@ em .heading-wave-char[data-wave-active="true"] {
 @media (prefers-reduced-motion: no-preference) {
   .about-page .editorial-photo img {
     transition: filter 360ms ease-out, transform 520ms var(--ease-out-quart), opacity 240ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .about-page .editorial-photo:hover img,
+    .about-page [data-photo-card]:hover .editorial-photo img {
+      transform: scale(var(--editorial-hover-scale, 1.025));
+    }
   }
 
   .about-page .editorial-photo[data-color-active="true"] img,
